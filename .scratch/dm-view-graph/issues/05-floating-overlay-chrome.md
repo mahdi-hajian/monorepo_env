@@ -4,11 +4,11 @@
 
 **Blocked by:** 03 — Overlay layout + search chrome (done)
 
-**Status:** ready-for-agent
+**Status:** done
 
 **Jira:** TECSDM-160215
 
-- [ ] Overlay chrome does not reserve a full-width white strip above the canvas.
-- [ ] Layout / search / close controls render over the graph surface.
-- [ ] Graph remains visible under/around chrome to the edges of the overlay.
-- [ ] Existing layout / search / close behavior still works.
+- [x] Overlay chrome does not reserve a full-width white strip above the canvas.
+- [x] Layout / search / close controls render over the graph surface.
+- [x] Graph remains visible under/around chrome to the edges of the overlay.
+- [x] Existing layout / search / close behavior still works.
