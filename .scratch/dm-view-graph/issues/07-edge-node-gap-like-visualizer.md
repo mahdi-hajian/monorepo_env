@@ -4,7 +4,7 @@
 
 **Blocked by:** 01 — OntologyGraphManager library (done)
 
-**Status:** ready-for-human
+**Status:** done
 
 **Jira:** TECSDM-160357
 
