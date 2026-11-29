@@ -41,6 +41,8 @@ Keep issue keys, paths, and API names verbatim inside the Persian prose.
 
 **Product tone on Jira Subtasks:** follow [`.agents/skills/jira-product-subtasks/SKILL.md`](../.agents/skills/jira-product-subtasks/SKILL.md) — user/QA language + clear Definition of Done; keep deep technical detail in `.scratch` / specs, not in the Jira body.
 
+**Create / rename title & description via MCP (always Assign to me):** follow [`jira-subtask-ops`](../../Web/WebUI/.agents/GLOBAL/SKILLS/jira-subtask-ops/SKILL.md) (monorepo stub: `.agents/skills/jira-subtask-ops/`).
+
 ### Labels / triage on Jira
 
 When applying triage roles, set Jira labels to the strings in `triage-labels.md` when the project allows labels; also keep the local file `Status:` in sync.

@@ -40,6 +40,7 @@
 | `web-azure-devops-pr-followup` | ADO PR on **Web** | `.agents/skills/web-azure-devops-pr-followup/SKILL.md` |
 | `web-pr-action` | WebUI branch vs master → HTML RTL PR summary | `.agents/skills/web-pr-action/SKILL.md` |
 | `jira-product-subtasks` | Jira Sub-task copy: Persian product + DoD | `.agents/skills/jira-product-subtasks/SKILL.md` |
+| `jira-subtask-ops` | Create / rename TECSDM Subtasks via MCP (assign to me) | stub → `Web/WebUI/.agents/GLOBAL/SKILLS/jira-subtask-ops/` |
 
 ## Manual skills index (C# / LAP)
 
