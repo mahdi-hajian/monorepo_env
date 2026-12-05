@@ -2,7 +2,7 @@
 
 Jira: TECSDM-160824
 
-**What to build:** زیر فلگ `DmEntityRelationNewUiEnabled`، دو دکمه رابطه سایدبار به‌جای افزودن مستقیم، مودال‌های پروتوتایپ را باز می‌کنند (هر دو با `termeh-modal`، داده واقعی از `DataModelDataManagerService`):
+**What to build:** زیر فلگ `OntologyEntityRelationNewUiEnabled`، دو دکمه رابطه سایدبار به‌جای افزودن مستقیم، مودال‌های پروتوتایپ را باز می‌کنند (هر دو با `termeh-modal`، داده واقعی از `DataModelDataManagerService`):
 
 1. **«افزودن رابطه جدید»** ← ویزارد سه گامه HTML: نوع ارتباط ← طرفین (با دکمه ⇄ و چک‌باکس دوطرفه) ← مشخصه‌ها؛ ذخیره، ردیف رابطه واقعی ایجاد می‌کند.
 2. **«افزودن رابطه معنایی جدید»** ← مودال «افزودن نوع رابطه جدید» (نام + نوع معنایی)؛ تأیید، نوع رابطه واقعی ایجاد می‌کند.
@@ -14,7 +14,7 @@ Jira: TECSDM-160824
 - ساختار گروه‌ها/جستجو/زیرعنوان سایدبار تغییری نمی‌کند.
 - کلیدهای i18n فارسی/انگلیسی متن‌های مودال‌ها.
 
-**Blocked by:** 01: فیچر فلگ DmEntityRelationNewUiEnabled.
+**Blocked by:** 01: فیچر فلگ OntologyEntityRelationNewUiEnabled.
 
 **Status:** ready-for-agent
 

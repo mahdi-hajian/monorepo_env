@@ -1,8 +1,8 @@
-# 01: فیچر فلگ DmEntityRelationNewUiEnabled
+# 01: فیچر فلگ OntologyEntityRelationNewUiEnabled
 
 Jira: TECSDM-160821
 
-**What to build:** کلید بولین `DmEntityRelationNewUiEnabled` به پیکربندی UI پایه (`base-contract/src/lib/BaseWebUiData.ts`) با پیشفرض کد `false` اضافه شود و مقدار `true` در `main/src/assets/configs/web.uiconfig` (بخش `<!-- feature flags -->`) قرار گیرد. مصرف با الگوی `BaseConfiguration.webConfig?.DmEntityRelationNewUiEnabled === true`. این تیکت فقط مکانیزم را آماده می‌کند (پیش‌فکتورینگ برای ۰۲–۰۷)؛ هیچ رفتار UI تغییر نمی‌کند.
+**What to build:** کلید بولین `OntologyEntityRelationNewUiEnabled` به پیکربندی UI پایه (`base-contract/src/lib/BaseWebUiData.ts`) با پیشفرض کد `false` اضافه شود و مقدار `true` در `main/src/assets/configs/web.uiconfig` (بخش `<!-- Ontology Flags -->`) قرار گیرد. مصرف با الگوی `BaseConfiguration.webConfig?.OntologyEntityRelationNewUiEnabled === true`. این تیکت فقط مکانیزم را آماده می‌کند (پیش‌فکتورینگ برای ۰۲–۰۷)؛ هیچ رفتار UI تغییر نمی‌کند.
 
 **Blocked by:** None (can start immediately).
 

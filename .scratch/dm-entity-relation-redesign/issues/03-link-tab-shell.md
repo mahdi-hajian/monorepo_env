@@ -2,7 +2,7 @@
 
 Jira: TECSDM-160823
 
-**What to build:** زیر فلگ `DmEntityRelationNewUiEnabled`، بخش میانی `dm-link-view` با «نوار تب + viewport» جایگزین آکاردئون‌ها می‌شود:
+**What to build:** زیر فلگ `OntologyEntityRelationNewUiEnabled`، بخش میانی `dm-link-view` با «نوار تب + viewport» جایگزین آکاردئون‌ها می‌شود:
 - کانتینر با `id="relConfigViewport"` (برابری با پروتوتایپ) + نوار تب `termeh-tabset`.
 - تب‌ها به ترتیب دقیق HTML: **مرتبطین | مشخصه‌ها | نگاشت**؛ تب اول پیش‌فرض فعال.
 - کنار نوار تب‌ها متن راهنما: «رابطه فعال: ‹نام›».
@@ -11,7 +11,7 @@ Jira: TECSDM-160823
 - فلگ خاموش/غایب → دقیقاً رفتار امروز.
 - کلیدهای i18n فارسی/انگلیسی.
 
-**Blocked by:** 01: فیچر فلگ DmEntityRelationNewUiEnabled.
+**Blocked by:** 01: فیچر فلگ OntologyEntityRelationNewUiEnabled.
 
 **Status:** ready-for-agent
 

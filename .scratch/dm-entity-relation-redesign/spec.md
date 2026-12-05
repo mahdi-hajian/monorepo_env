@@ -14,7 +14,7 @@ Status: ready-for-agent
 
 ## Solution
 
-یک فیچر فلگ واحد به نام `DmEntityRelationNewUiEnabled` اضافه می‌شود (پیشفرض کد `false`، در `web.uiconfig` محیط توسعه `true`).
+یک فیچر فلگ واحد به نام `OntologyEntityRelationNewUiEnabled` اضافه می‌شود (پیشفرض کد `false`، در `web.uiconfig` محیط توسعه `true`).
 
 با روشن بودن فلگ:
 
@@ -63,8 +63,8 @@ Status: ready-for-agent
 
 ### فیچر فلگ
 
-- کلید: `DmEntityRelationNewUiEnabled`؛ پیشفرض در کلاس پیکربندی UI پایه: `false`؛ مقدار در `web.uiconfig` (بخش feature flags): `true`.
-- الگوی مصرف: `BaseConfiguration.webConfig?.DmEntityRelationNewUiEnabled === true` → UI جدید؛ در غیر این صورت UI فعلی. کلید در بخش `<!-- feature flags -->` web.uiconfig قرار می‌گیرد (بخش DM در آن فایل وجود ندارد).
+- کلید: `OntologyEntityRelationNewUiEnabled`؛ پیشفرض در کلاس پیکربندی UI پایه: `false`؛ مقدار در `web.uiconfig` (بخش `<!-- Ontology Flags -->`): `true`.
+- الگوی مصرف: `BaseConfiguration.webConfig?.OntologyEntityRelationNewUiEnabled === true` → UI جدید؛ در غیر این صورت UI فعلی. کلید در بخش `<!-- Ontology Flags -->` web.uiconfig قرار دارد (به‌تبع قرارداد نام‌گذاری: فیچر فلگ‌های این ماژول با `Ontology` شروع می‌شوند نه `Dm` — به `Web/WebUI/dm/AGENTS.md` نگاه کنید).
 - **یک فلگ واحد** همه تغییرات (وسط دو صفحه + دو مودال رابطه) را کنترل می‌کند؛ فلگ چندتکه نمی‌شود.
 
 ### بخش میانی (زیر فلگ)
@@ -141,7 +141,7 @@ Status: ready-for-agent
 
 **درزهای تست (سه درز، تأیید شده):**
 
-1. **درز A — سطح بالا: کامپوننت‌های ویوی `DmEntityViewComponent` و `DmLinkViewComponent`.** تنها جایی که فلگ تست می‌شود: با mock کردن `WebConfigService.getWebConfig()` و مقدار `DmEntityRelationNewUiEnabled=true` → وجود نوار تب و viewport با id درست و نبودِ آکاردئون‌های قدیمی؛ با `false`/بدون کلید → دقیقاً رفتار فعلی (آکاردئون‌ها هستند، تبی نیست) و بدون تغییر بودن تولبار. الگوی قبلی: spec های موجود dm که `WebConfigService` را spy می‌کنند (مثل `element-icon-file-picker.component.spec.ts`).
+1. **درز A — سطح بالا: کامپوننت‌های ویوی `DmEntityViewComponent` و `DmLinkViewComponent`.** تنها جایی که فلگ تست می‌شود: با mock کردن `WebConfigService.getWebConfig()` و مقدار `OntologyEntityRelationNewUiEnabled=true` → وجود نوار تب و viewport با id درست و نبودِ آکاردئون‌های قدیمی؛ با `false`/بدون کلید → دقیقاً رفتار فعلی (آکاردئون‌ها هستند، تبی نیست) و بدون تغییر بودن تولبار. الگوی قبلی: spec های موجود dm که `WebConfigService` را spy می‌کنند (مثل `element-icon-file-picker.component.spec.ts`).
 2. **درز B — محتوای تب‌ها:** کامپوننت viewport جدید با `DataModelDataManagerService` mock شده: ردیف‌های گرید از داده واقعی سرویس می‌آید؛ عملیات ویرایش (افزودن/حذف/تغییر نوع/چک‌باکس/جابه‌جایی/انتخاب طرف) همان handlerهای سرویس را صدا می‌زند؛ تب نگاشت به سرویس دست نمی‌زند و فقط state محلی دارد؛ ترتیب ستون‌های گرید دقیقاً ترتیب مصوب HTML است (از colDef خوانده شود). الگوی قبلی: spec های `attribute-table` و `relation-table`.
 3. **درز C — مودال‌های سایدبار:** spec کامپوننت `side-menu`: زیر فلگ، دکمه «افزودن رابطه جدید» ویزارد و دکمه «افزودن رابطه معنایی جدید» مودال نوع رابطه را باز می‌کند و تأییدشان فراخوانی ساخت واقعی روی سرویس دارد؛ زیر فلگ خاموش رفتار افزودن مستقیم امروز؛ دو دکمه موجودیت در هر دو حالت رفتار فعلی را دارند.
 
