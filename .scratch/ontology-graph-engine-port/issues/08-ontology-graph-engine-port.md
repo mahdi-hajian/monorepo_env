@@ -16,7 +16,7 @@ Technical detail lives in the spec. Summary of the delivery:
    - `OntologyOgmaItemData` → `OntologyGraphItemData`; `OntologyGraphToOgmaMapperService` → `OntologyGraphToEngineMapperService` (module renamed), outputs the neutral raw graph; edge-shape strings unchanged.
    - Ogma adapter module keeps its name and becomes the only vendor-importing module; maps neutral config to vendor config.
    - Manager drops vendor imports; owns engine lifecycle; tooltip DOM-style injection stays manager-side.
-   - `dm` touched only for `ogmaFactory: null` → `ontologyGraphEngineFactory: null` (mounter service + its spec).
+   - `dm` touched only for `ogmaFactory: null` → `ontologyGraphEngineFactory: null` (mounter service + its spec). **(Amendment A1: that field was later removed — `dm` now just deletes the line; see spec.)**
 3. Behavior-neutral: all values/colors/widths/shapes byte-identical. Boundary check (grep: vendor imports only in the adapter) in the PR.
 4. One PR on `feature/TECSDM-160357-fix-distance-between-edge-and-node`; two commits as above; new commit messages carry the `TECSDM-160357` prefix.
 5. Final verification on explicit user request: library build, `dm` build, library Karma suite.

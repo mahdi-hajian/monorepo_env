@@ -6,6 +6,8 @@
 
 **Status:** done
 
+**Note (2026-12-05):** the library was later split — `OntologyGraphManager` and the engine port now live in **`ontology-graph-contract`**; `mohaymen-ontology-ogma` keeps only the Ogma adapter (`OntologyOgmaHostFactoryService` + `ONTOLOGY_OGMA_ENGINE_PROVIDER`). See `spec.md` Amendment B1. Do not scaffold the manager into `mohaymen-ontology-ogma` again.
+
 **Jira:** TECSDM-159413
 
 - [x] Library is wired into the WebUI workspace like sibling Mohaymen libs and exports OntologyGraphManager plus its thin graph DTO.
