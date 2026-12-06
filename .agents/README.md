@@ -94,6 +94,7 @@ Other canonical WebUI homes: Cursor agents/commands — [`Web/WebUI/.cursor/agen
 | [`web-azure-devops-pr-followup`](skills/web-azure-devops-pr-followup/SKILL.md) | ADO PR on **Web** repo | [`IMAP reference`](../Web/WebUI/.agents/IMAP/SKILLS/reference/azure-devops-pr-followup/azure-devops-pr-followup.md) |
 | [`web-pr-action`](skills/web-pr-action/SKILL.md) | WebUI branch vs master → HTML RTL PR summary | [`Web/.cursor/skills/web-pr-action`](../Web/WebUI/.cursor/skills/web-pr-action/SKILL.md) |
 | [`jira-subtask-ops`](skills/jira-subtask-ops/SKILL.md) | Create/rename TECSDM Subtasks via MCP | [`GLOBAL skill`](../Web/WebUI/.agents/GLOBAL/SKILLS/jira-subtask-ops/SKILL.md) |
+| [`jira-product-subtasks`](skills/jira-product-subtasks/SKILL.md) | Persian product copy + DoD for Jira | [`GLOBAL skill`](../Web/WebUI/.agents/GLOBAL/SKILLS/jira-product-subtasks/SKILL.md) |
 | [`review-incident`](skills/review-incident/SKILL.md) | User-invoked `/review-incident` intake | [`GLOBAL skill`](../Web/WebUI/.agents/GLOBAL/SKILLS/review-incident/SKILL.md) |
 | [`review-incident-continue`](skills/review-incident-continue/SKILL.md) | Continue after GLOBAL intake (IMAP body; BDMP sibling inside) | [`IMAP skill`](../Web/WebUI/.agents/IMAP/SKILLS/review-incident-continue/SKILL.md) |
 | [`azure-devops-create-pr`](skills/azure-devops-create-pr/SKILL.md) | Open ADO PR for Web («PR بزن») | [`GLOBAL skill`](../Web/WebUI/.agents/GLOBAL/SKILLS/azure-devops-create-pr/SKILL.md) |
@@ -121,4 +122,4 @@ Other canonical WebUI homes: Cursor agents/commands — [`Web/WebUI/.cursor/agen
 
 ## Workspace-generic skills (root-owned, no external canonical)
 
-`code-review`, `codebase-design`, `css-logical-properties-bidi`, `debug-mode`, `domain-modeling`, `grill-me`, `grill-with-docs`, `grilling`, `handoff`, `implement`, `implement-spec`, `jira-product-subtasks`, `to-spec`, `to-tickets` — see [`skills/`](skills/).
+`code-review`, `codebase-design`, `css-logical-properties-bidi`, `debug-mode`, `domain-modeling`, `grill-me`, `grill-with-docs`, `grilling`, `handoff`, `implement`, `implement-spec`, `to-spec`, `to-tickets` — see [`skills/`](skills/).

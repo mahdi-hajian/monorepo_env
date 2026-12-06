@@ -42,7 +42,7 @@
 | `farsi-rtl-output` | Persian / RTL replies | `.agents/skills/farsi-rtl-output/SKILL.md` |
 | `web-azure-devops-pr-followup` | ADO PR on **Web** | `.agents/skills/web-azure-devops-pr-followup/SKILL.md` |
 | `web-pr-action` | WebUI branch vs master → HTML RTL PR summary | `.agents/skills/web-pr-action/SKILL.md` |
-| `jira-product-subtasks` | Jira Sub-task copy: Persian product + DoD | `.agents/skills/jira-product-subtasks/SKILL.md` |
+| `jira-product-subtasks` | Jira Sub-task copy: Persian product + DoD | `.agents/skills/jira-product-subtasks/SKILL.md` → GLOBAL |
 | `jira-subtask-ops` | Create / rename TECSDM Subtasks via MCP (assign to me) | `.agents/skills/jira-subtask-ops/SKILL.md` → GLOBAL |
 | `review-incident` | User-invoked `/review-incident` intake | `.agents/skills/review-incident/SKILL.md` → GLOBAL |
 | `review-incident-continue` | Continue after GLOBAL intake (IMAP + BDMP) | `.agents/skills/review-incident-continue/SKILL.md` → IMAP |
@@ -76,7 +76,7 @@
 
 ### Issue tracker
 
-Dual: local markdown under `.scratch/` plus Jira Subtasks via MCP (`user-MCP_DOCKER`), default parent [TECSDM-121817](https://jira.mohaymen.ir/browse/TECSDM-121817). See `docs/agents/issue-tracker.md`.
+Dual: local markdown under `.scratch/` plus Jira Subtasks via MCP (`user-MCP_DOCKER`), default parent [TECSDM-121817](https://jira.mohaymen.ir/browse/TECSDM-121817). See `Web/WebUI/.agents/GLOBAL/SKILLS/jira-subtask-ops/issue-tracker.md` (companion of the `jira-subtask-ops` skill).
 
 ### Triage labels
 
