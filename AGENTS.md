@@ -4,22 +4,25 @@
 **Skills:** default **manual** (`disable-model-invocation: true`) via `@skill-name`.  
 **Model-invoked (auto read):**  
 - Web: `farsi-rtl-output`, `iap-unit-test-run`, `iap-lap-coding`, `iap-plugin-architecture-frontend`, `add-web-feature-flag`, `webui-coding`, `webui-testing`  
-- IAP: `farsi-rtl-output`, `lap-fluent-validation`, `lap-language-dictionary`, `lap-feature-flag`, `build-project`, `run-unit-tests`  
+- IAP: `farsi-rtl-output`, `lap-fluent-validation`, `lap-language-dictionary`, `lap-feature-flag`, `build-project`, `run-unit-tests`, `trace-inside-methods`  
 **Build / LAP `dotnet test` execution:** only when the user explicitly asks (IAP Karma may auto-run per `iap-unit-test-run`).
 
 | Area | Canonical folder |
 |------|------------------|
-| C# docs + IAP skills | `MicroService.IAP/MicroService.IAP/.cursor/` (`docs/`, `rules/agent-routing.mdc`, `skills/`) |
-| WebUI RULES + IMAP skills | `Web/WebUI/.agents/` |
+| C# rules + IAP skills | `MicroService.IAP/MicroService.IAP/.cursor/` (`rules/`, `skills/`) |
+| WebUI RULES + team skills | `Web/WebUI/.agents/` (`RULES/`, `GLOBAL/IMAP/BDMP/DIAP/PAP/`) + `Web/WebUI/.cursor/rules/` |
 
-## Docs (C#) — via agent-routing
+**Full current index** (every skill stub + canonical reference): [`.agents/README.md`](.agents/README.md)
 
-| Topic | Doc |
-|-------|-----|
-| Production C# (index) | [`…/docs/csharp-code-style.md`](MicroService.IAP/MicroService.IAP/.cursor/docs/csharp-code-style.md) → `csharp-basics`, `csharp-di-structure`, `csharp-async-tracing`, `csharp-dtos-collections`, `csharp-tabservice` |
-| Unit tests | [`…/docs/csharp-test-style.md`](MicroService.IAP/MicroService.IAP/.cursor/docs/csharp-test-style.md) |
-| FluentValidation | [`…/skills/lap-fluent-validation`](MicroService.IAP/MicroService.IAP/.cursor/skills/lap-fluent-validation/SKILL.md) → docs |
-| Translations | [`…/skills/lap-language-dictionary`](MicroService.IAP/MicroService.IAP/.cursor/skills/lap-language-dictionary/SKILL.md) → docs |
+## Rules (C#) — via agent-routing
+
+| Topic | Rule / skill |
+|-------|--------------|
+| Production C# (index: basics / DI / async / DTOs / TabService) | [`…/.cursor/rules/csharp-production.mdc`](MicroService.IAP/MicroService.IAP/.cursor/rules/csharp-production.mdc) (auto by `*.cs` globs) |
+| Unit tests | [`…/.cursor/rules/csharp-test-style.mdc`](MicroService.IAP/MicroService.IAP/.cursor/rules/csharp-test-style.mdc) |
+| Build / test / terminal (always) | [`…/.cursor/rules/global-workflow.mdc`](MicroService.IAP/MicroService.IAP/.cursor/rules/global-workflow.mdc) |
+| FluentValidation | [`…/rules/lap-fluent-validation.mdc`](MicroService.IAP/MicroService.IAP/.cursor/rules/lap-fluent-validation.mdc) + [`…/skills/lap-fluent-validation`](MicroService.IAP/MicroService.IAP/.cursor/skills/lap-fluent-validation/SKILL.md) |
+| Translations | [`…/rules/lap-language-dictionary.mdc`](MicroService.IAP/MicroService.IAP/.cursor/rules/lap-language-dictionary.mdc) + [`…/skills/lap-language-dictionary`](MicroService.IAP/MicroService.IAP/.cursor/skills/lap-language-dictionary/SKILL.md) |
 
 **IAP project root:** `MicroService.IAP/MicroService.IAP` (SDK 8.0.x). Prefer `--no-restore`.
 
@@ -40,7 +43,16 @@
 | `web-azure-devops-pr-followup` | ADO PR on **Web** | `.agents/skills/web-azure-devops-pr-followup/SKILL.md` |
 | `web-pr-action` | WebUI branch vs master → HTML RTL PR summary | `.agents/skills/web-pr-action/SKILL.md` |
 | `jira-product-subtasks` | Jira Sub-task copy: Persian product + DoD | `.agents/skills/jira-product-subtasks/SKILL.md` |
-| `jira-subtask-ops` | Create / rename TECSDM Subtasks via MCP (assign to me) | stub → `Web/WebUI/.agents/GLOBAL/SKILLS/jira-subtask-ops/` |
+| `jira-subtask-ops` | Create / rename TECSDM Subtasks via MCP (assign to me) | `.agents/skills/jira-subtask-ops/SKILL.md` → GLOBAL |
+| `review-incident` | User-invoked `/review-incident` intake | `.agents/skills/review-incident/SKILL.md` → GLOBAL |
+| `review-incident-continue` | Continue after GLOBAL intake (IMAP + BDMP) | `.agents/skills/review-incident-continue/SKILL.md` → IMAP |
+| `azure-devops-create-pr` | Open ADO PR for Web («PR بزن») | `.agents/skills/azure-devops-create-pr/SKILL.md` → GLOBAL |
+| `iap-visualizer-playwright-ct` | `visualizer/**/*.component.pw.ts` harness | `.agents/skills/iap-visualizer-playwright-ct/SKILL.md` → IMAP |
+| `imap-product-doc-prestart` | Gate Confluence story doc before FE start | `.agents/skills/imap-product-doc-prestart/SKILL.md` → IMAP |
+| `bdmp-figma-implementation` | BDMP UI vs Figma (Termeh / AG Grid / RTL) | `.agents/skills/bdmp-figma-implementation/SKILL.md` → BDMP |
+
+**GLOBAL stubs** (all `.agents/skills/<name>/`): `cypress-to-playwright-ct`, `mcp`, `running-and-debugging`, `request-mocking`, `running-code`, `test-generation`, `tracing`, `inspecting-element-attributes`, `add-new-platform`, `add-shared-library`, `angular-lazy-routing`, `architecture-review-html-fa`, `compare-endpoint-chunks`, `update-node-pnpm`.
+**Catalog-only (no stub by design):** `DIAP` (incl. G6) and `PAP` skills — open from their team catalogs after context selection. Full index: [`.agents/README.md`](.agents/README.md).
 
 ## Manual skills index (C# / LAP)
 
@@ -55,6 +67,10 @@
 | `azure-devops-pr-followup` | ADO PR on **MicroService.IAP** | `…/skills/azure-devops-pr-followup/` |
 | `azure-devops-pr-resolve` | Resolve IAP PR threads only | `…/skills/azure-devops-pr-resolve/` |
 | `lap-pr-action` | IAP branch vs master → HTML RTL PR summary | `…/skills/lap-pr-action/` |
+| `ef-sqlite-migrations` | EF Core SQLite dataset migrations | `…/skills/ef-sqlite-migrations/` |
+| `mermaid` | Mermaid diagrams | `…/skills/mermaid/` |
+
+`trace-inside-methods` (OTel span placement) is **model-invoked** — no `@` needed.
 
 ## Agent skills
 
