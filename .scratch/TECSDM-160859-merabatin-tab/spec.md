@@ -41,7 +41,8 @@ Jira: TECSDM-160859
 ### فیچر فلگ
 
 - `OntologyEntityRelationNewUiEnabled`؛ پیشفرض کد `false`؛ `web.uiconfig` (بخش `<!-- Ontology Flags -->`) `true`.
-- مصرف: `BaseConfiguration.webConfig?.OntologyEntityRelationNewUiEnabled === true` → UI جدید. فلگ چندتکه نمی‌شود.
+- مصرف: `BaseConfiguration.webConfig?.OntologyEntityRelationNewUiEnabled === true` → UI فاز ۱ (گرید مرتبطینِ صفحه موجودیت + شمارش تب‌ها).
+- **فاز ۲ (hardcoded، جدا):** `OntologyEntityRelationRelatedTabPhase2Enabled` در `RelatedTabPhase2FlagService` — مقدار ثابت `false`؛ **بدون** کلید در `web.uiconfig` / `BaseWebConfig`؛ فقط با تغییر کد روشن می‌شود. گیت قابلیت‌های فاز ۲ (گرید ویرایش‌پذیر صفحه رابطه، empty-state موجودیت، حذف واقعی سطر، …): فاز ۱ روشن **و** این ثابت `true`.
 
 ### گریدها — ترتیب ستون‌ها (پیرو v48؛ تصمیم قطعی)
 
