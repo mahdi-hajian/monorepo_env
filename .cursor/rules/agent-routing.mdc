@@ -42,7 +42,7 @@ Context (`DIAP` / `PAP` / `IMAP` / `BDMP` / `GLOBAL`; `IMAP`+`BDMP` → both loc
 | `iap/**` LAP / visualizer work | [`.agents/skills/iap-lap-coding`](../../.agents/skills/iap-lap-coding/SKILL.md), [`.agents/skills/iap-plugin-architecture-frontend`](../../.agents/skills/iap-plugin-architecture-frontend/SKILL.md), [`iap-unit-test-run`](../../.agents/skills/iap-unit-test-run/SKILL.md) |
 | Web feature flags | [`add-web-feature-flag`](../../.agents/skills/add-web-feature-flag/SKILL.md) / [`document-web-feature-flag`](../../.agents/skills/document-web-feature-flag/SKILL.md) |
 | ADO PR on **Web** repo | [`web-azure-devops-pr-followup`](../../.agents/skills/web-azure-devops-pr-followup/SKILL.md) · [`web-pr-action`](../../Web/WebUI/.cursor/skills/web-pr-action/SKILL.md) |
-
+| ADO PR convention review comments (`/pr-review`) | [`Web/WebUI/.cursor/commands/pr-review.md`](../../Web/WebUI/.cursor/commands/pr-review.md) |
 Full index (all stubs + catalogs): [`../../.agents/README.md`](../../.agents/README.md). Nested routing: [`Web/WebUI/AGENTS.md`](../../Web/WebUI/AGENTS.md).
 
 ## Always

@@ -6,11 +6,17 @@ Jira: TECSDM-160886
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
+
+## Comments
+
+- فاز یک تکمیل و تأیید شد؛ Jira: TECSDM-160886 به Done/Closed منتقل شد.
+- سلول‌های اختصاصی اولیهٔ dm حذف و با رندرهای عمومی کتابخانهٔ مشترک `mohaymen-ag-grid-cell-renderers` جایگزین شدند: `AgGridTagCellRendererComponent` (نوع رابطه)، `AgGridBooleanIconCellRendererComponent` (دو جهته)، `AgGridActionButtonsCellRendererComponent` (دکمه‌های `✕` و عملیات). هدر `+` چون header است نه cell، در dm ماند.
 
 - [ ] (درز A) `DmEntityViewComponent` با فلگ `true`: نوار تب + viewport هست، آکاردئون قدیمی نیست؛ با `false`/بدون کلید: رفتار فعلی دست‌نخورده و تولبار بدون تغییر — تنها جایی که فلگ تست می‌شود (`WebConfigService` spy، الگوی `element-icon-file-picker.component.spec.ts`)
 - [ ] (درز B) گرید از colDef دقیقاً به ترتیب `# | + | شناسه | طرف اول | نوع رابطه | طرف دوم | دو جهته | عملیات` رندر می‌شود؛ ردیف‌ها از mock سرویس می‌آیند
 - [ ] (درز B) شمارش سطر در پرانتز عنوان تب از همان داده محاسبه می‌شود (هر دو صفحه)
 - [ ] (درز B) سلول‌های `+` دکمهٔ حذف (`✕`) دارند و `#` شماره ردیف است (پیرو v48)
-- [ ] دکمه‌های «✎ ادیت» و «↗ باز کردن» رندر می‌شوند (فعال‌سازی در 03/04)
+- [ ] دکمه‌های «✎ ویرایش» و «↗ مشاهده» رندر می‌شوند (فعال‌سازی در 03/04)
+- [ ] **قاعدهٔ کامپوننتی:** هیچ ویجت بصری کاستوم پیاده نشود؛ اول Termeh، اگر نبود wrapper ng-zorro داخل پروژهٔ `termeh`. رندرهای گرید: اول رندرهای عمومی کتابخانهٔ مشترک `mohaymen-ag-grid-cell-renderers` را مصرف کن، اگر مشابه نبود **داخل همان کتابخانه** رندر عمومی جدید بساز (نه در dm). سلول‌های dm فقط `cellRendererParams` می‌دهند.
 - [ ] متن‌های جدید کلید i18n دارند (`fa-IR` + `en-US`)؛ hardcode فارسی در قالب نیست
