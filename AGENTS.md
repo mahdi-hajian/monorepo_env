@@ -78,6 +78,15 @@
 
 Dual: local markdown under `.scratch/` plus Jira Subtasks via MCP (`user-MCP_DOCKER`), default parent [TECSDM-121817](https://jira.mohaymen.ir/browse/TECSDM-121817). See `Web/WebUI/.agents/GLOBAL/SKILLS/jira-subtask-ops/issue-tracker.md` (companion of the `jira-subtask-ops` skill).
 
+### Ticket workflow
+
+When a ticket's implementation is complete, ask the user first — never branch, commit, or push silently. On the user's approval, create a branch from `master` named `feature/<issuecode>-<title>` (e.g. `feature/TECSDM-160859-add-button-implimentations`). Commit, push, and PR only happen with explicit approval.
+
+While implementing any ticket:
+
+- Obey the project's coding rules and conventions (see the routing above: `.cursor/rules/`, `Web/WebUI/convention.md`, `.agents/RULES/`, team skill catalogs).
+- Use codebase-memory (codebase-memory-mcp graph tools) where needed — prefer graph queries for code discovery and verification, with source read/grep fallback per the tool guidance.
+
 ### Triage labels
 
 Default five-role vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
