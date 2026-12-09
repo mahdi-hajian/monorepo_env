@@ -6,13 +6,21 @@ Jira: TECSDM-160889 (blocked by TECSDM-160886, TECSDM-160888)
 
 **Blocked by:** 01 (ستون عملیات)، 03 (ویزارد)
 
-**Status:** ready-for-agent
+**Status:** done
+
+## Comments
+
+- Jira: TECSDM-160889 طبق درخواست به Closed منتقل شد؛ تست‌ها هنوز اجرا نشده‌اند.
+
+- **تغییر دامنه (به درخواست کاربر):** بخش (۲) «↗ مشاهده» کاملاً حذف شد — دکمهٔ `open` از گرید، خروجی `rowOpen` و `openRelation` از `main-menu`، منطق خواندن `?linkId=` و `selectLink` از `DmLinkViewComponent`، کلیدهای i18n `RelationGrid.Open` (fa/en) و تست‌های مرتبط. فقط بخش (۱) یعنی حالت ویرایش ویزارد باقی می‌ماند.
+
+- **تغییر دامنه (به درخواست کاربر):** در حالت ویرایش، «تغییر نوع رابطه» غیرفعال شد (ریسک حذف+ساخت دوبارهٔ mapping و از دست رفتن `id`/`guid` آن): گام «نوع رابطه» در ویرایش غیرفعال (`isEdit`)، گاردهای `onModeChange`/`onExistingLinkChange` در ویزارد، و `RelationCreateWizardEditSaverService.save` اگر `target !== owner` باشد `false` برمی‌گرداند و هیچ تغییری نمی‌سازد.
 
 - [ ] (درز B) کلیک «✎ ویرایش» ← ویزارد با عنوان «ویرایش رابطه ‹نام›» و مقادیر قبلی پر‌شده؛ ذخیره ← ویرایش واقعی روی سرویس
-- [ ] (درز B) کلیک «↗ مشاهده» ← `window.open` با URL شامل `linkId` (مقدار = شناسهٔ سطر)
-- [ ] (درز D) `DmLinkViewComponent` با `?linkId=` + فلگ `true` + دادهٔ mock ← `selectedRowChangeEmitter.next` با همان آیتم (الگوی `selectHandler` در `accordion-sub-list`)
-- [ ] (درز D) بدون param / فلگ خاموش / id ناموجود ← بدون `next`؛ صفحه مثل امروز (بدون خطا)
-- [ ] خواندن param فقط در init (`snapshot.queryParamMap`)؛ subscribe اضافه نمی‌شود
-- [ ] **قاعدهٔ کامپوننتی:** حالت ویرایش ویزارد و دکمه «مشاهده» از کامپوننت‌های Termeh استفاده کنند؛ هیچ ویجت بصری کاستوم و هیچ import مستقیم `ng-zorro-antd` در dm.
-- [ ] **برچسب‌های دکمه‌ها ثابت و قطعی:** دقیقاً «ویرایش» و «مشاهده» (کلیدهای فعلی `RelationGrid.Edit`/`RelationGrid.Open` در fa-IR و en-US) — نباید به «ادیت/باز کردن»ِ v48 تغییر کنند
+- [ ] ~~(درز B) کلیک «↗ مشاهده» ← `window.open` با URL شامل `linkId`~~ — حذف شد
+- [ ] ~~(درز D) `DmLinkViewComponent` با `?linkId=` + فلگ `true` + دادهٔ mock ← `selectedRowChangeEmitter.next` با همان آیتم~~ — حذف شد
+- [ ] ~~(درز D) بدون param / فلگ خاموش / id ناموجود ← بدون `next`~~ — حذف شد
+- [ ] ~~خواندن param فقط در init (`snapshot.queryParamMap`)؛ subscribe اضافه نمی‌شود~~ — حذف شد
+- [ ] **قاعدهٔ کامپوننتی:** حالت ویرایش ویزارد از کامپوننت‌های Termeh استفاده کند؛ هیچ ویجت بصری کاستوم و هیچ import مستقیم `ng-zorro-antd` در dm.
+- [ ] **برچسب دکمه ثابت و قطعی:** دقیقاً «ویرایش» (کلید فعلی `RelationGrid.Edit` در fa-IR و en-US) — نباید به «ادیت»ِ v48 تغییر کند
 - [ ] هر تست فلگ هر دو حالت `true` و `false`/کلید غایب را پوشش می‌دهد
