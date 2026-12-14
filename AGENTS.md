@@ -7,6 +7,18 @@
 - IAP: `farsi-rtl-output`, `lap-fluent-validation`, `lap-language-dictionary`, `lap-feature-flag`, `build-project`, `run-unit-tests`, `trace-inside-methods`  
 **Build / LAP `dotnet test` execution:** only when the user explicitly asks (IAP Karma may auto-run per `iap-unit-test-run`).
 
+## Code discovery — use codebase-memory (required)
+
+Use the **codebase-memory MCP graph** (codebase-memory-mcp tools) as the **first** tool for any code-discovery question in this monorepo — finding a symbol/class/service, who calls it, what it calls, call chains, dependencies, impact analysis, dead code, or architecture overview:
+
+1. `search_graph` → find functions/classes/routes by pattern (also load the `codebase-memory` skill for the query syntax).
+2. `trace_path` → callers / callees of a symbol.
+3. `get_code_snippet` → read the exact source of a symbol.
+4. `query_graph` / `get_architecture` → multi-hop questions and high-level structure.
+5. Fall back to `read` / `grep` / `glob` only for string literals, error messages, config values, non-code files (Dockerfiles, shell scripts, configs), or when the graph returns nothing — then report that fallback.
+
+Do **not** start with blind `grep`/`glob` for things the graph already indexes. Check `check_index_coverage` before making negative or exhaustive claims ("nothing calls X").
+
 | Area | Canonical folder |
 |------|------------------|
 | C# rules + IAP skills | `MicroService.IAP/MicroService.IAP/.cursor/` (`rules/`, `skills/`) |

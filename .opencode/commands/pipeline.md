@@ -16,6 +16,7 @@ Reply to the user in **Persian RTL** (`farsi-rtl-output`: one `<div dir="rtl" la
 
 - Run stages **sequentially**. Each stage runs in its own **subagent** (fresh context) unless this file says otherwise — the orchestrator only coordinates, collects outputs, and shows the user a short Persian progress summary between stages.
 - **Standing approval:** invoking this command is the user's explicit approval to (a) create the feature branch and (b) **commit + push once per ticket** in Stage 5, plus review-fix commits in Stages 6 and 9. Nothing else gets committed or pushed; never amend or rebase pushed commits silently.
+- **Commit+push gate per ticket/phase:** a ticket (or phase) counts as **done only after its commit is pushed to `origin`**. Never start the next ticket or the next phase until the current one is committed **and** pushed — no "finish first, push later", no working on two tickets at once. Report the pushed SHA to the user before moving on; if a push fails or is pending, stop and fix it (or ask) instead of continuing.
 - Load `Web/WebUI/AGENTS.md` context selection (GLOBAL + the user's team) before any WebUI work, and follow `.cursor/rules/` always-apply rules.
 - If a stage fails or its output is ambiguous, stop and ask the user — do not skip ahead.
 
