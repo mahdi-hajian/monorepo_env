@@ -1,8 +1,10 @@
 # Design brief — mapping tabs (phase 3 + phase 4)
 
+> **خانهٔ لوکال این کپی:** `.scratch/TECSDM-161198/` — مالک پیاده‌سازی این پوشه فقط **TECSDM-161198**. استوری قبلی: [`../TECSDM-160893/`](../TECSDM-160893/).
+
 Status: ready-for-agent (design transparency output, Stage 2)
-Stories: **TECSDM-160893** (phase 3, tab «نگاشت مشخصه‌ها») · **TECSDM-161198** (phase 4, tab «نگاشت روابط»)
-Sources: mock `Web/WebUI/dm/ontology-ui-updated(77).html`, Confluence 315836384 (فاز ۳, authoritative), 315839399 (overview incl. tab-4), 315829784 (mapping contract), `backend-api-snapshot.md`, ADR `docs/adr/0002-feature-flagged-mapping-tabs.md`, glossary `Web/WebUI/dm/CONTEXT.md`.
+Stories: **TECSDM-160893** (phase 3 — اسناد جدا) · **TECSDM-161198** (phase 4, tab «نگاشت روابط»)
+Sources: mock `Web/WebUI/dm/ontology-ui-updated(77).html`, Confluence 315836384 (در استوری قبلی), 315839399 (overview incl. tab-4), 315829784 (mapping contract), API list snapshot under [`../TECSDM-160893/backend-api-snapshot.md`](../TECSDM-160893/backend-api-snapshot.md) (owned by `TECSDM-161357`), ADR `docs/adr/0002-feature-flagged-mapping-tabs.md`, glossary `Web/WebUI/dm/CONTEXT.md`.
 
 Rule applied throughout: **where the HTML mock and Confluence conflict, Confluence wins** — every such conflict is called out explicitly below. All Stage-1 resolved decisions are treated as given (see §0).
 
@@ -12,8 +14,8 @@ Rule applied throughout: **where the HTML mock and Confluence conflict, Confluen
 
 | # | Decision |
 |---|---|
-| D1 | **Persistence**: backend `read`/`update` are MOCK, `validate` is REAL; no frontend client yet. Build UI state through `DataModelDataManagerService` as local state shaped exactly like the `mappingDefinition` contract; wire API in a later stage. |
-| D2 | «انتخاب اتصال» options come from the existing connection list service (`RetrieveWritableConnectionList`, `dia-core/api-database`). **Assumption** — verify the exact service/observable at implementation time; if it does not exist in dm's reach, surface a small `ConnectionListPort` seam and adapt. |
+| D1 | **Persistence**: `mappingDefinition` stays local (ontology-object-models client still later). Connection/source/column HTTP is **not** owned here — see `TECSDM-161357` in [`../TECSDM-160893/`](../TECSDM-160893/). |
+| D2 | «انتخاب اتصال» / sources / columns consume `ConnectionListPortService` already wired by `TECSDM-161357`. |
 | D3 | Tab-1/tab-2 changes (see §1) are in scope of these two stories; ownership split below. |
 | D4 | **One existing flag only**: `OntologyEntityRelationNewUiEnabled` (no new flags, no phase-specific flags). ⚠ Housekeeping: ADR 0002 still describes per-phase flags — the ADR must be amended to match D4 by the doc owner; this brief follows D4. |
 | D5 | Tabs 3 + 4 visible **only** when flag === true **AND** the entity is non-semantic (same condition as tab 2: `RelatedTabVisibilityService.isRelatedTabVisible(selectedDataType)` / `showRelatedTab` pipe). |
@@ -38,10 +40,10 @@ Rule applied throughout: **where the HTML mock and Confluence conflict, Confluen
 
 | Story | Owns | Exact UI surfaces |
 |---|---|---|
-| **TECSDM-160893 (phase 3)** | **Shared tab-strip chrome + tab-1 changes + the whole of tab 3 + entity-sidebar add button** | `main-menu.component.html/ts`: add tabs 3 & 4 to the strip (with counters), the strip-level `+` button pattern (vertical bar), tab-1 «+» relocation + `عملیات` column with ✕ (tab-1 grid), tab-3 viewport (sidebar «مراجع داده» + `master_detail` grid), add/edit-ریزنگاشت modal, delete-confirm modal, «نگاشت بر اساس نام», tab-4 **empty states + strip button visibility** (chrome only, so the tab renders correctly from day one of phase 3 behind the flag), **`side-menu.component`: split add-button + entity-type dropdown (§1.1)**. |
-| **TECSDM-161198 (phase 4)** | **Tab-2 (relations) changes + all of tab 4 including the wizard** | Tab-2 grid chrome (`عملیات` ✕ column, icon-only ✕/✎, hyperlink boxes + unsaved-changes alert), tab-2 rename already reflected in strip titles, **tab-4 grid (all rows, ✕/✎, ↗ hyperlinks + confirm)**, **relation-mapping wizard (steps 1..4)**, tab-2 relation-create-wizard fixes that Confluence files under the same overview (step-2 grid stretched to wizard bottom with internal scroll; **constant wizard size across steps**), unsaved-changes `window.confirm` shared helper. |
+| **TECSDM-160893** (prerequisite) | strip + tab 3 + tab-4 empty + §1.1 + **ConnectionListPort HTTP in `TECSDM-161357`** | See [`../TECSDM-160893/`](../TECSDM-160893/); API snapshot there. |
+| **TECSDM-161198 (this story)** | **Tab-2 + tab-4 grid + relation-mapping wizard** | Tab-2 chrome, tab-4 grid, wizard; consumes ConnectionListPort from prerequisite story — does **not** own API wiring. |
 
-No overlap: phase 3 delivers the strip + tab 1 + tab 3 + tab-4 empty states; phase 4 delivers tab 2 chrome + tab-4 grid + wizard. The unsaved-changes helper is **implemented** in phase 3 (tab 3/4 need it) as a shared service method, **used** additionally by phase 4's tab-2 hyperlinks.
+Prerequisite `TECSDM-160893` delivers strip/tab3/empty tab4/`confirmLeaveIfDirty`/ConnectionListPort (`TECSDM-161357`).
 
 ### 1.1 Entity-sidebar add button (added in Stage-2 review — TECSDM-160893)
 
@@ -391,7 +393,7 @@ All strings in `Web/WebUI/dm/assets/i18n/dm/fa-IR.json` + `en-US.json` under `Da
 
 - Graph/flowchart chrome, breadcrumbs, entity header, **m1–m5 model switcher** (only `master_detail` ships), entity-create wizard (the 3-step «ساخت موجودیت جدید» modal — only the sidebar split button of §1.1 is in scope), relation **page** tabs (`dm-link-view`, `dm-attribute-view` beyond the hyperlink target), the entity sidebar **beyond §1.1** (search box, list cards, reorder — existing behavior kept as-is), toolbar/save button behavior changes.
 - **Graph affordances**: mock footer buttons «دریافت گراف» / «مشاهه گراف» are **chrome only** — the existing `toolbar.component` view-graph dropdown + `getGraph` button (`ViewGraphFacadeService` / `ViewGraphOverlayComponent`) is reused unchanged (D9). No new graph UI, no changes to the graph components.
-- **Backend/API wiring**: no HTTP client for `ontology-object-models` read/update/validate, no `bdmp/warehouses`/`bdmp/sources` calls — local state only (D1). Contract `position` field is not written.
+- **Backend/API wiring**: no new HTTP in this story. ConnectionListPort wiring owned by `TECSDM-161357` under TECSDM-160893. `mappingDefinition` local; `position` not written.
 - **New feature flags** — none (D4); `web.uiconfig`/`BaseWebUiData` untouched.
 - Changes to `app/components/attribute-mapping/**` and `pattern-drawing-for-mapping/**` (consumed by `iap`/`bdmp`) — logic is **re-implemented**, not imported.
 - The relation-create wizard's step-2 **content** changes (attributes grid) other than the two overview fixes assigned to phase 4 (§1); relation page empty-state.
