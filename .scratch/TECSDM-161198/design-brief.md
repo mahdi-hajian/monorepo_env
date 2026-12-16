@@ -21,7 +21,7 @@ Rule applied throughout: **where the HTML mock and Confluence conflict, Confluen
 | D5 | Tabs 3 + 4 visible **only** when flag === true **AND** the entity is non-semantic (same condition as tab 2: `RelatedTabVisibilityService.isRelatedTabVisible(selectedDataType)` / `showRelatedTab` pipe). |
 | D6 | Counters: tab 3 = number of ریزنگاشت‌ها (layers.length → `bindings.length`), tab 4 = number of mapping records (0 initially). Per mock: `نگاشت مشخصه‌ها (layers.length)`, `نگاشت روابط (mappingCount)`. |
 | D7 | All 13 Stage-1 defaults approved, incl.: `master_detail` layout, sidebar «مراجع داده», local state, `window.confirm`-based alert, type compatibility = borrow `columnItemsByTypeMap` logic (not component reuse), map-by-name exact + case-insensitive + compatible-only + overwrite, separate wizard component following `TermehStepperComponent`, tests `nx test dm` / 3 flag states / ≥80% branch. |
-| D8 | **(added in Stage-2 review, user approved)** The entity-sidebar add button is **in scope for TECSDM-160893** per Confluence overview user case «ایجاد موجودیت جدید» (§1.1 below). The buttons themselves already exist (`SideMenuComponent` → `addNewEntity()`/`addNewSemanticEntity()`); the delta is the **split-button + type dropdown** UI. |
+| D8 | **(removed from plan on TECSDM-160893, 2026-12-16)** Entity-sidebar split button is **out of scope** for both stories. Keep the existing single add button. |
 | D9 | **(added in Stage-2 review, user directive)** Any graph affordance referenced by the mock (footer «دریافت گراف» / «مشاهه گراف») **reuses the existing components** — `toolbar.component` (view-graph dropdown + `getGraph` button), `ViewGraphFacadeService`, `ViewGraphOverlayComponent`, `ViewGraphMounterService`. Never build a second graph viewer; mock footer graph buttons are chrome only. |
 
 ### Conflicts resolved in Confluence's favor
@@ -40,28 +40,14 @@ Rule applied throughout: **where the HTML mock and Confluence conflict, Confluen
 
 | Story | Owns | Exact UI surfaces |
 |---|---|---|
-| **TECSDM-160893** (prerequisite) | strip + tab 3 + tab-4 empty + §1.1 + **ConnectionListPort HTTP in `TECSDM-161357`** | See [`../TECSDM-160893/`](../TECSDM-160893/); API snapshot there. |
+| **TECSDM-160893** (prerequisite) | strip + tab 3 + tab-4 empty + **ConnectionListPort HTTP in `TECSDM-161357`** (no sidebar split) | See [`../TECSDM-160893/`](../TECSDM-160893/); API snapshot there. |
 | **TECSDM-161198 (this story)** | **Tab-2 + tab-4 grid + relation-mapping wizard** | Tab-2 chrome, tab-4 grid, wizard; consumes ConnectionListPort from prerequisite story — does **not** own API wiring. |
 
 Prerequisite `TECSDM-160893` delivers strip/tab3/empty tab4/`confirmLeaveIfDirty`/ConnectionListPort (`TECSDM-161357`).
 
-### 1.1 Entity-sidebar add button (added in Stage-2 review — TECSDM-160893)
+### 1.1 Entity-sidebar add button — **removed from plan** (owned by TECSDM-160893; dropped 2026-12-16)
 
-Source: Confluence overview user case **«ایجاد موجودیت جدید»** (§1–7) + mock lines 2101–2116 (entity sidebar).
-
-**Current code** (`side-menu.component`): one button whose label flips between `AddNewEntity` / `AddNewSemanticEntity` depending on the selected accordion section (`toggleAccordion` / `refreshAccordionListForSelectedDataType`); click → `DataModelDataManagerService.addNewEntity()` / `addNewSemanticEntity()` — creates an empty entity, **prepends** it to the list (`unshift`), default name `«موجودیت جدید N»`, marks dirty, emits `justAddedNewItemEmitter`.
-
-**Delta (in scope):**
-1. Replace the single button with a **split button**: main part «+ افزودن موجودیت جدید» → immediately creates a **normal** entity (existing `addNewEntity()`); a `▾` part opens a dropdown with the two options per Confluence: **«موجودیت عادی»** and **«موجودیت معنایی»** (Confluence wording wins over the mock's single «موجودیت معنایی جدید» item) → normal / semantic creation respectively.
-2. Behavior otherwise **unchanged**: empty entity created immediately, card lands **at the top** of the sidebar list, all tabs show blank/empty state, model marked dirty — all through the existing `DataModelDataManagerService` handlers (no new state path, save/dirty/canDeactivate keep working).
-3. Dropdown closed on selection and on outside click (mock `closeEntityTypeMenu` pattern); keyboard: `aria-haspopup`, `aria-expanded`, Esc closes; termeh dropdown component (D7 termeh-first rule), DM palette only.
-4. Visible **only on the entity page** (endpoint `DataModelViews.EntityPage`) — the relation-page side-menu («افزودن رابطه جدید»/semantic link) is untouched.
-
-**Explicitly NOT part of §1.1** (existing header behavior, only verified not rebuilt): default name text edit in header, semantic-type dropdown in header, event (رخداد) switch — Confluence user-case items 5–7. If any of them is already implemented it stays as-is; if missing, it is a separate concern, not this delta.
-
-**Default name conflict → OPEN-7**: Confluence/mock default is plain «موجودیت جدید» / «موجودیت معنایی جدید» (no number), current code appends an index («موجودیت جدید 1»).
-
-**Strictly out of scope** — see §10.
+Split button delta is **out of scope**. Prerequisite story keeps today's single sidebar add button. See [`../TECSDM-160893/design-brief.md`](../TECSDM-160893/design-brief.md) §1.1.
 
 ---
 
@@ -319,11 +305,7 @@ All strings in `Web/WebUI/dm/assets/i18n/dm/fa-IR.json` + `en-US.json` under `Da
 - `+ افزودن مشخصه` / `+ افزودن رابطه` → existing add keys if present, else `MappingTabs.AddAttribute` / `MappingTabs.AddRelation`
 - `+ افزودن نگاشت رابطه` → `MappingTabs.RelationMapping.Add`
 
-**Entity sidebar add button (§1.1)**
-- `+ افزودن موجودیت جدید` → existing `Existence.Accordion.AddNewEntity`
-- `موجودیت عادی` → `Existence.Accordion.AddEntityTypeNormal` (new)
-- `موجودیت معنایی` → `Existence.Accordion.AddEntityTypeSemantic` (new)
-- Existing `AddNewSemanticEntity` stays as the semantic creation label where already used elsewhere.
+**Entity sidebar add button** — no keys in this story (split removed from plan on TECSDM-160893).
 
 **Tab 3** (`MappingTabs.AttributeMapping.*`)
 - `هنوز ریزنگاشتی برای این موجودیت تعریف نشده است.` → `.Empty.Title`
@@ -391,7 +373,7 @@ All strings in `Web/WebUI/dm/assets/i18n/dm/fa-IR.json` + `en-US.json` under `Da
 
 ## 10. Out of scope (explicit)
 
-- Graph/flowchart chrome, breadcrumbs, entity header, **m1–m5 model switcher** (only `master_detail` ships), entity-create wizard (the 3-step «ساخت موجودیت جدید» modal — only the sidebar split button of §1.1 is in scope), relation **page** tabs (`dm-link-view`, `dm-attribute-view` beyond the hyperlink target), the entity sidebar **beyond §1.1** (search box, list cards, reorder — existing behavior kept as-is), toolbar/save button behavior changes.
+- Graph/flowchart chrome, breadcrumbs, entity header, **m1–m5 model switcher** (only `master_detail` ships), entity-create wizard (the 3-step «ساخت موجودیت جدید» modal), **entity-sidebar split button** (removed from TECSDM-160893 plan), relation **page** tabs (`dm-link-view`, `dm-attribute-view` beyond the hyperlink target), the entity sidebar (search box, list cards, reorder, add button — existing behavior kept as-is), toolbar/save button behavior changes.
 - **Graph affordances**: mock footer buttons «دریافت گراف» / «مشاهه گراف» are **chrome only** — the existing `toolbar.component` view-graph dropdown + `getGraph` button (`ViewGraphFacadeService` / `ViewGraphOverlayComponent`) is reused unchanged (D9). No new graph UI, no changes to the graph components.
 - **Backend/API wiring**: no new HTTP in this story. ConnectionListPort wiring owned by `TECSDM-161357` under TECSDM-160893. `mappingDefinition` local; `position` not written.
 - **New feature flags** — none (D4); `web.uiconfig`/`BaseWebUiData` untouched.
@@ -411,4 +393,4 @@ All strings in `Web/WebUI/dm/assets/i18n/dm/fa-IR.json` + `en-US.json` under `Da
 4. **OPEN-4 — placement of «ایجاد موجودیت/رابطه بدون مشخصه».** Technical review says it is a ریزنگاشت option but neither Confluence faz3 nor the mock renders it. **Recommended default**: one switch in the tab-3 add/edit modal (entity case) and the same switch on wizard step 2 (relation case), default off, stored as `bindingOptions.createWithoutAttributes`; if product prefers, it can be dropped from phase 3 UI and kept as a state-only field (contract-compatible either way).
 5. **OPEN-5 — `شناسه` column in the tab-4 grid.** The mock's (dead) grid includes a `شنасه`/`caseId` column after `#`; the target column list in the brief's brief omitted it. **Recommended default**: **include it** (parity with the phase-2 tab-2 grid and useful for support), narrow, monospace, non-essential (hide behind responsive shrink last).
 6. **OPEN-6 — confirm text and dirty rule for hyperlinks.** Mock always confirms with an English browser-style string; Confluence only says «الرت مرورگر برای تغییرات ذخیره نشده»; Stage-1 approved `window.confirm` **based on current dirty**. **Recommended default (already applied in §4)**: confirm **only when dirty**, with the Persian text `MappingTabs.UnsavedChanges.Confirm`; never confirm when clean. Applies to tab-4 hyperlinks now and tab-2 hyperlinks in phase 4.
-7. **OPEN-7 (§1.1) — default entity name.** Confluence «ایجاد موجودیت جدید» step 5 and the mock use plain **«موجودیت جدید» / «موجودیت معنایی جدید»** (no counter), while the current service appends an index («موجودیت جدید 1», `newEntityIndex`). **Recommended default**: keep the **existing indexed naming** (avoids duplicate names in the list and matches current behavior users already see); the Confluence wording describes the editable header default, which the user can rename anyway. Flag: if product wants exact Confluence wording, switch is one line in `addNewEntity()`/`addNewSemanticEntity()` but duplicates become possible.
+7. **OPEN-7 — default entity name (n/a).** Sidebar split removed from plan; naming stays as today's indexed handlers with no change.
