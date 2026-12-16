@@ -16,7 +16,7 @@ Jira: TECSDM-160859
 
 ## Solution
 
-زیر فلگ `OntologyEntityRelationNewUiEnabled` (از قبل موجود):
+زیر فلگ `OntologyAttributesAndRelatedTabsNewUiEnabled` (از قبل موجود):
 
 1. تب مرتبطینِ صفحه موجودیت: گرید AG Grid با دادهٔ واقعی، ستون‌های `# | + | شناسه | طرف اول | نوع رابطه | طرف دوم | دو جهته | عملیات`، شمارش سطر در پرانتزِ عنوان همهٔ تب‌ها.
 2. تب مرتبطینِ صفحه رابطه: گرید ویرایش‌پذیر (افزودن/حذف ردیف با ستون `+`، جابه‌جایی طرفین، toggle دو جهته) + حالت خالیِ صفحه موجودیت (عنوان + دکمه بدون جملهٔ توضیح).
@@ -40,8 +40,8 @@ Jira: TECSDM-160859
 
 ### فیچر فلگ
 
-- `OntologyEntityRelationNewUiEnabled`؛ پیشفرض کد `false`؛ `web.uiconfig` (بخش `<!-- Ontology Flags -->`) `true`.
-- مصرف: `BaseConfiguration.webConfig?.OntologyEntityRelationNewUiEnabled === true` → UI فاز ۱ (گرید مرتبطینِ صفحه موجودیت + شمارش تب‌ها).
+- `OntologyAttributesAndRelatedTabsNewUiEnabled`؛ پیشفرض کد `false`؛ `web.uiconfig` (بخش `<!-- Ontology Flags -->`) `true`.
+- مصرف: `BaseConfiguration.webConfig?.OntologyAttributesAndRelatedTabsNewUiEnabled === true` → UI فاز ۱ (گرید مرتبطینِ صفحه موجودیت + شمارش تب‌ها).
 - **فاز ۲ (hardcoded، جدا):** `OntologyEntityRelationRelatedTabPhase2Enabled` در `RelatedTabPhase2FlagService` — مقدار ثابت `false`؛ **بدون** کلید در `web.uiconfig` / `BaseWebConfig`؛ فقط با تغییر کد روشن می‌شود. گیت قابلیت‌های فاز ۲ (گرید ویرایش‌پذیر صفحه رابطه، empty-state موجودیت، حذف واقعی سطر، …): فاز ۱ روشن **و** این ثابت `true`.
 
 ### گریدها — ترتیب ستون‌ها (پیرو v48؛ تصمیم قطعی)

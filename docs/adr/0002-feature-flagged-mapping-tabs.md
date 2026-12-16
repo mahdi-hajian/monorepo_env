@@ -2,7 +2,7 @@
 
 Status: **amended 2026-12-12** (Stage-2 review of the `/pipeline` run for TECSDM-160893 + TECSDM-161198).
 
-The mapping tabs of the entity page — tab 3 «نگاشت مشخصه‌ها» (TECSDM-160893) and tab 4 «نگاشت روابط» (TECSDM-161198) — ship behind the **existing** web-config feature flag **`OntologyEntityRelationNewUiEnabled`** (the same flag that gates the entity/relation new-UI redesign). Both tabs are part of that same redesign surface, so a single flag toggles the whole new UI.
+The mapping tabs of the entity page — tab 3 «نگاشت مشخصه‌ها» (TECSDM-160893) and tab 4 «نگاشت روابط» (TECSDM-161198) — ship behind the web-config feature flag **`OntologyEntityRelationNewUiEnabled`**. Tabs 1–2 (attributes / related) use a separate flag: **`OntologyAttributesAndRelatedTabsNewUiEnabled`**.
 
 Flag rules (unchanged from module convention):
 
@@ -14,10 +14,10 @@ Flag rules (unchanged from module convention):
 
 1. **One dedicated flag per phase** (initial Stage-1 proposal — rejected): `OntologyAttributeMappingTabEnabled` + `OntologyRelationMappingTabEnabled`. Rejected because the user explicitly decided both tabs follow the pre-existing `OntologyEntityRelationNewUiEnabled` flag — fewer flags, one switch for the whole redesigned entity page, no per-phase release dance.
 2. **No flag** (rejected): the phase-3 Confluence spec mandates development behind a flag — the change affects current ontology-module users ("حتماً باید پشت فلگ توسعه یابد").
-3. **Chosen: reuse `OntologyEntityRelationNewUiEnabled`** — couples mapping tabs to the relation-UI rollout deliberately: they ship as one UI generation.
+3. **Chosen: reuse `OntologyEntityRelationNewUiEnabled` for tabs 3–4** — mapping tabs stay on this flag. Tabs 1–2 later moved to `OntologyAttributesAndRelatedTabsNewUiEnabled` so they can ship independently.
 
 Consequences:
 
-- `web.uiconfig` / `BaseWebUiData` need **no changes** (flag already exists).
-- Enabling the flag also enables phases 1–2 (tab 1/2 redesign) — accepted; phases 1–2 are already behind it.
+- Tabs 3–4: `OntologyEntityRelationNewUiEnabled === true` (plus non-semantic entity).
+- Tabs 1–2 redesign: `OntologyAttributesAndRelatedTabsNewUiEnabled === true` (independent).
 - Tests must cover flag `true`, `false`, and missing key (mocking `WebConfigService.getWebConfig()`).

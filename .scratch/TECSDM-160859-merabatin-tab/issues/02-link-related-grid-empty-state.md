@@ -2,7 +2,7 @@
 
 Jira: TECSDM-160887 (blocked by TECSDM-160886)
 
-**Feature flag (hardcoded):** `OntologyEntityRelationRelatedTabPhase2Enabled` via `RelatedTabPhase2FlagService.isEnabled()` — مقدار ثابت `false` در کد؛ **بدون** کلید در `web.uiconfig` / `BaseWebConfig`. فعال‌سازی فقط با تغییر کد. فاز ۲ فقط وقتی روشن است که هم `OntologyEntityRelationNewUiEnabled === true` و هم این فلگ hardcoded `true` باشد.
+**Feature flag (hardcoded):** `OntologyEntityRelationRelatedTabPhase2Enabled` via `RelatedTabPhase2FlagService.isEnabled()` — مقدار ثابت `false` در کد؛ **بدون** کلید در `web.uiconfig` / `BaseWebConfig`. فعال‌سازی فقط با تغییر کد. فاز ۲ فقط وقتی روشن است که هم `OntologyAttributesAndRelatedTabsNewUiEnabled === true` و هم این فلگ hardcoded `true` باشد.
 
 **What to build:** زیر هر دو فلگ، تب «مرتبطین» صفحه رابطه یک گرید ویرایش‌پذیر با ستون‌های `# | + | شناسه | طرف اول رابطه | جابه‌جایی | طرف دوم رابطه | دو جهته` می‌شود: افزودن/حذف ردیف از ستون `+`، جابه‌جایی طرفین با دکمهٔ سلول جابه‌جایی، toggle دو جهته — همه روی دادهٔ واقعی سرویس (dirty state/ذخیره/`canDeactivate` فعال). ستون‌های «نگاشت طرف اول/دوم» حذف‌اند (انحراف آگاهانه از v48 — در spec ثبت است). جدا از آن: وقتی موجودیتی هیچ رابطه‌ای ندارد، تب مرتبطینِ صفحه موجودیت جعبهٔ خالی فقط با عنوان + دکمه نشان می‌دهد.
 

@@ -78,7 +78,7 @@ Tabs (labels i18n'd, count from local state):
 | 3 | **new** `DataModelDesign.MappingTabs.AttributeMapping.TitleWithCount` | `نگاشت مشخصه‌ها ({{count}})` | **number of ریزنگاشت‌ها (bindings) of the selected entity** |
 | 4 | **new** `DataModelDesign.MappingTabs.RelationMapping.TitleWithCount` | `نگاشت روابط ({{count}})` | **number of mapping records (link bindings) — 0 initially** |
 
-**Visibility**: tabs 3 and 4 render only when `isNewRelationUiEnabled() === true` (i.e. `WebConfigService.getWebConfig()?.OntologyEntityRelationNewUiEnabled === true`) **AND** `selectedDataType | showRelatedTab` (non-semantic). Missing key behaves as `false`. Flag off ⇒ byte-for-byte today's two-tab page, **no new DOM**.
+**Visibility**: tabs 3 and 4 render only when `WebConfigService.getWebConfig()?.OntologyEntityRelationNewUiEnabled === true` **AND** `selectedDataType | showRelatedTab` (non-semantic). Missing key behaves as `false`. Flag off ⇒ byte-for-byte today's two-tab page, **no new DOM**. Tabs 1–2 redesign use a separate flag: `OntologyAttributesAndRelatedTabsNewUiEnabled`.
 
 **`+` button in the strip** (mock `renderLayerTabsBar`, matches Confluence overview §94–96): placed at the end of the tab row with a **2px vertical bar** before it; per active tab:
 
