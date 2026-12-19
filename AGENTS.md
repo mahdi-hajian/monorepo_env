@@ -47,7 +47,7 @@ Do **not** start with blind `grep`/`glob` for things the graph already indexes. 
 | `iap-lap-coding` | `iap/**` visualizer / explore | `.agents/skills/iap-lap-coding/SKILL.md` |
 | `iap-plugin-architecture-frontend` | Visualizer plugins / MountPoint | `.agents/skills/iap-plugin-architecture-frontend/SKILL.md` |
 | `iap-unit-test-run` | Run `iap/**` Karma specs | `.agents/skills/iap-unit-test-run/SKILL.md` |
-| `add-web-feature-flag` | New `web.uiconfig` flag | `.agents/skills/add-web-feature-flag/SKILL.md` |
+| `add-web-feature-flag` | New typed web feature flag | `.agents/skills/add-web-feature-flag/SKILL.md` → GLOBAL |
 | `document-web-feature-flag` | Document web feature flag | `.agents/skills/document-web-feature-flag/SKILL.md` |
 | `iap-ogma-decoupling` | Ogma decoupling plan | `.agents/skills/iap-ogma-decoupling/SKILL.md` |
 | `iap-branch-change-html-doc` | Branch → HTML doc | `.agents/skills/iap-branch-change-html-doc/SKILL.md` |
@@ -63,7 +63,7 @@ Do **not** start with blind `grep`/`glob` for things the graph already indexes. 
 | `imap-product-doc-prestart` | Gate Confluence story doc before FE start | `.agents/skills/imap-product-doc-prestart/SKILL.md` → IMAP |
 | `bdmp-figma-implementation` | BDMP UI vs Figma (Termeh / AG Grid / RTL) | `.agents/skills/bdmp-figma-implementation/SKILL.md` → BDMP |
 
-**GLOBAL stubs** (all `.agents/skills/<name>/`): `cypress-to-playwright-ct`, `mcp`, `running-and-debugging`, `request-mocking`, `running-code`, `test-generation`, `tracing`, `inspecting-element-attributes`, `add-new-platform`, `add-shared-library`, `angular-lazy-routing`, `architecture-review-html-fa`, `compare-endpoint-chunks`, `update-node-pnpm`.
+**GLOBAL stubs** (all `.agents/skills/<name>/`): `cypress-to-playwright-ct`, `mcp`, `running-and-debugging`, `request-mocking`, `running-code`, `test-generation`, `tracing`, `inspecting-element-attributes`, `add-new-platform`, `add-shared-library`, `add-web-feature-flag`, `angular-lazy-routing`, `architecture-review-html-fa`, `compare-endpoint-chunks`, `update-node-pnpm`.
 **Catalog-only (no stub by design):** `DIAP` (incl. G6) and `PAP` skills — open from their team catalogs after context selection. Full index: [`.agents/README.md`](.agents/README.md).
 
 ## Manual skills index (C# / LAP)

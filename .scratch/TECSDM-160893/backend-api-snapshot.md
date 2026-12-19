@@ -1,12 +1,13 @@
-# Backend API snapshot (updated 2026-12-15)
+# Backend API snapshot (updated 2026-12-19)
 
-Repo: `LAP.DataModel` @ `origin/master`.
+Repo: `LAP.DataModel` @ `origin/master` (`3f53b6d`).
 
-Relevant merges:
+Relevant merges since the previous snapshot (`ab6d1d6` / PR 53627):
 
-- `ab6d1d6` Merged PR **53627**: اضافه کردن دریافت اتصال و منبع — `ConnectionObjectController` + `POST /bdmp/sources` (`GetSourcesAsync`); **حذف** `BdmpWarehousesController`
-- `7318fa8` Merged PR **53544**: پیاده‌سازی اصلی `GetSourceV1MappingsAsync`
-- `7de9b5c` Merged PR **53381**: mock اولیه BDMP source generation-1 mapping (TECSDM-161131)
+- `c41de28` Merged PR **53727**: اضافه کردن نام به اتصال
+- `c00e353` Merged PR **53752**: Use ASP.NET Core camelCase JSON for controllers
+- `3cc759d` Merged PR **53736**: جدا کردن api mapping — **مسیر منابع از `bdmp/sources` به `sources` عوض شد**
+- `3f53b6d` Merged PR **53798**: افزودن زیرساخت شی اتصال به DM — `GET connection-objects` از ObjectFramework خوانده می‌شود
 
 Gateway FE: `/gateway/MSSE.DM/api/v1/...`
 
@@ -18,24 +19,24 @@ Gateway FE: `/gateway/MSSE.DM/api/v1/...`
 
 | Endpoint | Auth | Status | Behavior |
 |---|---|---|---|
-| `GET /api/v1/connection-objects` | **[Authorize]** | **REAL (config)** | یک اتصال از `BdmpOptions` (`ConnectionId` + `Server`/`Port` از `BaseUrl`) |
+| `GET /api/v1/connection-objects` | **[Authorize]** | **REAL (ObjectFramework)** | لیست Connection Objectهای قابل‌دسترسی کاربر؛ فیلدهای پاسخ: `id`, `name`, `server`, `port` |
 
-Response: `IReadOnlyList<ConnectionObjectModel>` — حداقل فیلدهای مفید برای UI: `Id`, `Server`, `Port` (و بقیه فیلدهای connection object).
+Response: `IReadOnlyList<ConnectionObjectResponse>`.
 
-**مصرف FE (زیرمجموعهٔ ۰۴ / `TECSDM-161357` همین استوری):** `ConnectionListPortService.loadConnections()` ← map به `ConnectionOption { id, name }` (مثلاً `id = Id`, `name` از Server/Port یا Id).
+**مصرف FE (زیرمجموعهٔ ۰۴ / `TECSDM-161357` همین استوری):** `ConnectionListPortService.loadConnections()` ← map به `ConnectionOption { id, name }`.
 
 مسیر: `MicroService.DM.Service/Controllers/v1/ConnectionObjects/ConnectionObjectController.cs`
 
 ---
 
-### 2. `BdmpSourcesController` — route `api/v1/bdmp/sources`
+### 2. `BdmpSourcesController` — route `api/v1/sources`
 
 | Endpoint | Auth | Status | Behavior |
 |---|---|---|---|
-| `POST /api/v1/bdmp/sources` | **[Authorize]** | **REAL** | `GetSourcesAsync` → `WarehouseRetrieveOrchestrator` همهٔ warehouseهای اتصال کانفیگ‌شده را لود می‌کند (بدنهٔ `Connections` فعلاً برای فیلتر سخت استفاده نمی‌شود؛ loader با `WarehouseIds == null`) |
-| `POST /api/v1/bdmp/sources/v1-mappings` | **[Authorize]** | **REAL** (conversion) | نگاشت ذخیره‌شدهٔ Gen2 → Gen1 per warehouse; unknown ids حذف می‌شوند |
+| `POST /api/v1/sources` | **[Authorize]** | **REAL** | `GetSourcesAsync` → `WarehouseRetrieveOrchestrator` همهٔ warehouseهای اتصال کانفیگ‌شده را لود می‌کند (بدنهٔ `Connections` روی master فعلاً برای فیلتر سخت استفاده نمی‌شود) |
+| `POST /api/v1/sources/v1-mappings` | **[Authorize]** | **REAL** (conversion) | نگاشت ذخیره‌شدهٔ Gen2 → Gen1 per warehouse; unknown ids حذف می‌شوند |
 
-#### `POST /api/v1/bdmp/sources` — GetSources
+#### `POST /api/v1/sources` — GetSources
 
 Request (`SourcesRequest`):
 
@@ -77,7 +78,7 @@ Response (`SourcesResponse`):
 - Adapter: `…/Integrations/Bdmp/Sources/BdmpSourcesResponseAdapter.cs`
 - Models: `…/Integrations/Bdmp/Models/v1/Sources/*`
 
-#### `POST /api/v1/bdmp/sources/v1-mappings`
+#### `POST /api/v1/sources/v1-mappings`
 
 Body: `{ "warehouseIds": [88, 999] }` — numeric `WarehouseLongId`.  
 Doc: `…/Controllers/v1/Sources/bdmp-source-v1-mapping.md`  
@@ -85,22 +86,25 @@ Doc: `…/Controllers/v1/Sources/bdmp-source-v1-mapping.md`
 
 ---
 
-### 3. `OntologyObjectModelController` — route `api/v1/ontology-object-models`
+### 3. Mapping / data-model split (PR 53736) — خارج از سیم‌کشی ۰۴
 
-| Endpoint | Auth | Status | Behavior |
-|---|---|---|---|
-| `POST /api/v1/ontology-object-models` | **[Authorize]** | retrieve orchestrator | خواندن ontology + mappingDefinition |
-| `POST /api/v1/ontology-object-models/update` | **[Authorize]** | modification orchestrator | ذخیره |
-| `POST /api/v1/ontology-object-models/validate` | **[Authorize]** | **REAL** | validate mapping |
-| `POST /…/bdmp-warehouse-conversion` | — | example | تبدیل نمونه |
+| Endpoint | Auth | وضعیت |
+|---|---|---|
+| `GET /api/v1/data-model` | **[Authorize]** | خواندن مدل داده |
+| `PATCH /api/v1/data-model` | **[Authorize]** | اعمال تغییر روی مدل داده |
+| `GET /api/v1/mapping-definition` | **[Authorize]** | خواندن mappingDefinition |
+| `PUT /api/v1/mapping-definition` | **[Authorize]** | جایگزینی کامل mappingDefinition |
+| `POST /api/v1/ontology-object-models/migrate-bdmp-mappings` | **[Authorize]** | مهاجرت نگاشت BDMP |
 
-**توجه:** سیم‌کشی read/update/validate برای persistence مدل خارج از این استوری است (`mappingDefinition` محلی). در **زیرمجموعهٔ ۰۴ همین استوری (`TECSDM-161357`)** فقط **ConnectionListPort** به APIهای اتصال/منبع وصل می‌شود.
+**توجه:** سیم‌کشی read/update برای persistence مدل خارج از این استوری است (`mappingDefinition` محلی). در **زیرمجموعهٔ ۰۴ همین استوری (`TECSDM-161357`)** فقط **ConnectionListPort** به APIهای اتصال/منبع وصل می‌شود.
 
 ---
 
 ## Removed / superseded
 
-- `GET /api/v1/bdmp/warehouses` (`BdmpWarehousesController`) — **حذف‌شده در PR 53627**؛ جایگزین: `POST /api/v1/bdmp/sources`.
+- `GET /api/v1/bdmp/warehouses` (`BdmpWarehousesController`) — **حذف‌شده در PR 53627**؛ جایگزین: `POST /api/v1/sources`.
+- `POST /api/v1/bdmp/sources` و `POST /api/v1/bdmp/sources/v1-mappings` — **مسیر عوض‌شده در PR 53736**؛ جایگزین: `POST /api/v1/sources` و `POST /api/v1/sources/v1-mappings`.
+- `POST /api/v1/ontology-object-models` retrieve/update/validate ترکیبی — **جداشده در PR 53736** به `data-model` و `mapping-definition`.
 
 ---
 
@@ -108,8 +112,8 @@ Doc: `…/Controllers/v1/Sources/bdmp-source-v1-mapping.md`
 
 `Web/WebUI/dm/app/data-model-design/services/connection-list-port/connection-list-port.service.ts`:
 
-- `loadConnections()` / `loadSources()` / `loadColumns()` → فعلاً `of([])` (stub زیرمجموعه‌های ۰۱–۰۳)
-- **زیرمجموعهٔ ۰۴ (`TECSDM-161357`):** پیاده‌سازی HTTP روی سه endpoint بالا بدون تغییر قرارداد مودال
+- `loadConnections()` / `loadSources()` / `loadColumns()` به HTTP واقعی وصل شده‌اند
+- URL منبع در `dm-api-configs.ts`: `api/v1/sources`
 
 Gateway موجود dm: `date-model-api.ts` / `ServiceBaseIISGateway('MSSE.DM', …)` — الگوی REST جدید را در همان پکیج MSSE.DM اضافه کنید.
 
@@ -120,5 +124,5 @@ Gateway موجود dm: `date-model-api.ts` / `ServiceBaseIISGateway('MSSE.DM', �
 | Stub method | HTTP | Response field |
 |---|---|---|
 | `loadConnections()` | `GET …/connection-objects` | list → `ConnectionOption[]` |
-| `loadSources(connectionId)` | `POST …/bdmp/sources` | `connections[].sources` → `SourceOption[]` |
+| `loadSources(connectionId)` | `POST …/sources` | `connections[].sources` → `SourceOption[]` |
 | `loadColumns(warehouseId)` | همان پاسخ GetSources (cache/reuse) | `sources[].columns` where `warehouseLongId` matches |

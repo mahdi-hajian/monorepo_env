@@ -1,14 +1,14 @@
 ---
 name: add-web-feature-flag
 description: >-
-  Add web.uiconfig flag on owning module config class (IMAP/BDMP/PAP/DIA) or
-  shell BaseWebConfig, plus web.uiconfig and TS use; optional WEB__ name.
-  Ask code default + dev default first. Use when add flag/toggle for WebUI.
+  Add a typed web feature flag on the owning module config
+  (DM/IAP/BDMP/DIA/PAP/shared), defaults, and WebConfigService consumption.
+  Ask code default + development default first. Use when adding a WebUI flag.
 disable-model-invocation: false
 ---
 
 # Add web feature flag
 
-**Main source:** [`Web/WebUI/.agents/IMAP/SKILLS/reference/add-web-feature-flag/add-web-feature-flag.md`](../../../Web/WebUI/.agents/IMAP/SKILLS/reference/add-web-feature-flag/add-web-feature-flag.md)
+**Canonical source:** [`Web/WebUI/.agents/GLOBAL/SKILLS/add-web-feature-flag/SKILL.md`](../../../Web/WebUI/.agents/GLOBAL/SKILLS/add-web-feature-flag/SKILL.md)
 
-Ask two need question **before** edit file. Module keys go on the module class — not the shell class body.
+Read that file **full**. Ask the two default questions **before** editing any file. Do not add a new flag to `web.uiconfig`.

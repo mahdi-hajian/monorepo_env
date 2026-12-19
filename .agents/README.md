@@ -86,7 +86,7 @@ Other canonical WebUI homes: Cursor agents/commands — [`Web/WebUI/.cursor/agen
 | [`iap-lap-coding`](skills/iap-lap-coding/SKILL.md) | `iap/**` LAP / explore | [`IMAP reference`](../Web/WebUI/.agents/IMAP/SKILLS/reference/iap-lap-coding/iap-lap-coding.md) |
 | [`iap-plugin-architecture-frontend`](skills/iap-plugin-architecture-frontend/SKILL.md) | Visualizer plugins | [`IMAP reference`](../Web/WebUI/.agents/IMAP/SKILLS/reference/iap-plugin-architecture-frontend/iap-plugin-architecture-frontend.md) |
 | [`iap-unit-test-run`](skills/iap-unit-test-run/SKILL.md) | Run `iap` Karma specs | [`IMAP reference`](../Web/WebUI/.agents/IMAP/SKILLS/reference/iap-unit-test-run/iap-unit-test-run.md) |
-| [`add-web-feature-flag`](skills/add-web-feature-flag/SKILL.md) | New `web.uiconfig` flag + optional `WEB__` | [`IMAP reference`](../Web/WebUI/.agents/IMAP/SKILLS/reference/add-web-feature-flag/add-web-feature-flag.md) |
+| [`add-web-feature-flag`](skills/add-web-feature-flag/SKILL.md) | New typed web feature flag | [`GLOBAL skill`](../Web/WebUI/.agents/GLOBAL/SKILLS/add-web-feature-flag/SKILL.md) |
 | [`document-web-feature-flag`](skills/document-web-feature-flag/SKILL.md) | Document web flag | [`IMAP reference`](../Web/WebUI/.agents/IMAP/SKILLS/reference/document-web-feature-flag/document-web-feature-flag.md) |
 | [`iap-ogma-decoupling`](skills/iap-ogma-decoupling/SKILL.md) | Ogma decoupling plan | [`IMAP reference`](../Web/WebUI/.agents/IMAP/SKILLS/reference/iap-ogma-decoupling/iap-ogma-decoupling.md) |
 | [`iap-branch-change-html-doc`](skills/iap-branch-change-html-doc/SKILL.md) | Branch HTML doc | [`IMAP reference`](../Web/WebUI/.agents/IMAP/SKILLS/reference/iap-branch-change-html-doc/iap-branch-change-html-doc.md) |

@@ -196,8 +196,8 @@ Local: `.scratch/TECSDM-160893/` · tickets: [`tickets.md`](tickets.md) · sibli
 - **گرید تب ۴، ویزارد ۴گامه نگاشت روابط، تغییرات تب ۲** (عملیات ✕/✎، هایپرلینک‌ها، دو فیکس ویزارد ساخت رابطه) — فاز ۴ (TECSDM-161198).
 - کروم/گرافیک فلوچارت، breadcrumbs، هدر موجودیت، **سوییچر مدل‌های m1–m5** (فقط `master_detail` تحویل می‌شود)، ویزارد ۳گامه «ساخت موجودیت جدید»، **دکمه split سایدبار** («+ افزودن موجودیت جدید ▾» — دکمه تکی فعلی حفظ می‌شود)، تب‌های صفحه رابطه (`dm-link-view`/`dm-attribute-view` فراتر از هدف هایپرلینک)، سایدبار موجودیت (جستجو، کارت‌های لیست، reorder، دکمه افزودن — رفتار موجود دست‌نخورده)، تغییر رفتار تولبار/دکمه ذخیره.
 - **دکمه‌های گراف مocked** «دریافت گراف»/«مشاهه گراف» — فقط کروم؛ کامپوننت‌های گراف موجود (`toolbar.component` dropdown مشاهده گراف + دکمه `getGraph`، `ViewGraphFacadeService`، `ViewGraphOverlayComponent`، `ViewGraphMounterService`) **بدون تغییر** بازاستفاده می‌شوند (D9).
-- **سیم‌کشی persistence نگاشت**: هیچ HTTP برای `ontology-object-models` / `v1-mappings` — فیلد `position` نوشته نمی‌شود.
-- **استثنا در scope همین استوری (زیرمجموعهٔ ۰۴ / `TECSDM-161357`):** سیم‌کشی `ConnectionListPort` ← `GET connection-objects` + `POST bdmp/sources` — جزئیات [`backend-api-snapshot.md`](backend-api-snapshot.md). زیرمجموعه‌های ۰۱–۰۳ همچنان stub `of([])` می‌مانند تا ۰۴.
+- **سیم‌کشی persistence نگاشت**: هیچ HTTP برای `data-model` / `mapping-definition` / `v1-mappings` — فیلد `position` نوشته نمی‌شود.
+- **استثنا در scope همین استوری (زیرمجموعهٔ ۰۴ / `TECSDM-161357`):** سیم‌کشی `ConnectionListPort` ← `GET connection-objects` + `POST sources` — جزئیات [`backend-api-snapshot.md`](backend-api-snapshot.md). زیرمجموعه‌های ۰۱–۰۳ همچنان stub `of([])` می‌مانند تا ۰۴.
 - **فلگ جدید** — هیچ (D4)؛ `web.uiconfig`/`BaseWebUiData` دست نمی‌خورد.
 - تغییرات `app/components/attribute-mapping/**` و `pattern-drawing-for-mapping/**` (مصرف‌شده توسط `iap`/`bdmp`) — منطق فقط بازپیاده‌سازی می‌شود.
 - تغییر محتوای استپ ۲ ویزارد ساخت رابطه (گرید مشخصه‌ها) — جز دو فیکسِ فاز ۴.

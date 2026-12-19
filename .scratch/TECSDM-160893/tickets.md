@@ -67,9 +67,9 @@
 ب) تب ۱: حذف `+` و `✕` از هدر ستون؛ ستون «عملیات» در انتهای گرید با `✕` حذف مشخصه از handlerهای موجود سرویس. (درز ۵؛ US ۹–۱۱)
 ج) پر کردن stubهای `of([])` در `connection-list-port.service.ts` با HTTP واقعی (جزئیات: [`backend-api-snapshot.md`](backend-api-snapshot.md)):
    - `loadConnections()` ← `GET /api/v1/connection-objects`
-   - `loadSources(connectionId)` ← `POST /api/v1/bdmp/sources` → `SourceOption { id: warehouseLongId, name }`
+   - `loadSources(connectionId)` ← `POST /api/v1/sources` → `SourceOption { id: warehouseLongId, name }`
    - `loadColumns(warehouseId)` ← `columns` همان پاسخ GetSources (cache/reuse)
-   مودال تب ۳ بدون تغییر قرارداد از port مصرف می‌کند. **خارج:** `ontology-object-models` و `bdmp/sources/v1-mappings`.
+   مودال تب ۳ بدون تغییر قرارداد از port مصرف می‌کند. **خارج:** `data-model` / `mapping-definition` و `sources/v1-mappings`.
 
 **خارج از دامنهٔ ۰۴ (حذف‌شده از پلن):** دکمهٔ split سایدبار «+ افزودن موجودیت جدید ▾» / منوی نوع موجودیت — دکمهٔ تکی فعلی باقی می‌ماند.
 

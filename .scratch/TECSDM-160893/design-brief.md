@@ -14,8 +14,8 @@ Rule applied throughout: **where the HTML mock and Confluence conflict, Confluen
 
 | # | Decision |
 |---|---|
-| D1 | **Persistence**: `mappingDefinition` stays local in `DataModelDataManagerService` (ontology-object-models client still later). **Exception inside this story — subtask 04 (`TECSDM-161357`):** wire `ConnectionListPortService` to the new DM REST APIs for connection/source/column lists only — see `backend-api-snapshot.md`. |
-| D2 | «انتخاب اتصال» / sources / columns go through `ConnectionListPortService` (seam stubbed `of([])` in subtasks 01–03). **Subtask 04 (`TECSDM-161357`) wires it** to `GET /api/v1/connection-objects` + `POST /api/v1/bdmp/sources` (PR 53627); columns come from `SourceResponse.columns`. |
+| D1 | **Persistence**: `mappingDefinition` stays local in `DataModelDataManagerService` (`mapping-definition` client still later). **Exception inside this story — subtask 04 (`TECSDM-161357`):** wire `ConnectionListPortService` to the new DM REST APIs for connection/source/column lists only — see `backend-api-snapshot.md`. |
+| D2 | «انتخاب اتصال» / sources / columns go through `ConnectionListPortService` (seam stubbed `of([])` in subtasks 01–03). **Subtask 04 (`TECSDM-161357`) wires it** to `GET /api/v1/connection-objects` + `POST /api/v1/sources` (PR 53627 + route rename PR 53736); columns come from `SourceResponse.columns`. |
 | D3 | Tab-1/tab-2 changes (see §1) are in scope of these two stories; ownership split below. |
 | D4 | **One existing flag only**: `OntologyEntityRelationNewUiEnabled` (no new flags, no phase-specific flags). ⚠ Housekeeping: ADR 0002 still describes per-phase flags — the ADR must be amended to match D4 by the doc owner; this brief follows D4. |
 | D5 | Tabs 3 + 4 visible **only** when flag === true **AND** the entity is non-semantic (same condition as tab 2: `RelatedTabVisibilityService.isRelatedTabVisible(selectedDataType)` / `showRelatedTab` pipe). |
@@ -40,7 +40,7 @@ Rule applied throughout: **where the HTML mock and Confluence conflict, Confluen
 
 | Story | Owns | Exact UI surfaces |
 |---|---|---|
-| **TECSDM-160893** | **Shared tab-strip chrome + tab-1 changes + the whole of tab 3 + ConnectionListPort HTTP (subtask 04)** | strip + tab 3 + tab-4 empty states; **subtask `TECSDM-161357` also wires** `ConnectionListPortService` ← DM APIs (`connection-objects`, `bdmp/sources`) — see `backend-api-snapshot.md`. **Not in scope:** entity-sidebar split button. |
+| **TECSDM-160893** | **Shared tab-strip chrome + tab-1 changes + the whole of tab 3 + ConnectionListPort HTTP (subtask 04)** | strip + tab 3 + tab-4 empty states; **subtask `TECSDM-161357` also wires** `ConnectionListPortService` ← DM APIs (`connection-objects`, `sources`) — see `backend-api-snapshot.md`. **Not in scope:** entity-sidebar split button. |
 | **TECSDM-161198** (sibling) | **Tab-2 + tab-4 grid + relation-mapping wizard** | No ownership of ConnectionListPort wiring (that lives in `TECSDM-161357` under this story). |
 
 ConnectionListPort: stub in 01–03 of this story; **filled in 04 (`TECSDM-161357`)**. Sibling story does not own the API snapshot.
@@ -375,7 +375,7 @@ All strings in `Web/WebUI/dm/assets/i18n/dm/fa-IR.json` + `en-US.json` under `Da
 
 - Graph/flowchart chrome, breadcrumbs, entity header, **m1–m5 model switcher** (only `master_detail` ships), entity-create wizard (the 3-step «ساخت موجودیت جدید» modal), **entity-sidebar split button** («+ افزودن موجودیت جدید ▾» + type menu — keep existing single button), relation **page** tabs (`dm-link-view`, `dm-attribute-view` beyond the hyperlink target), the entity sidebar (search box, list cards, reorder, add button — existing behavior kept as-is), toolbar/save button behavior changes.
 - **Graph affordances**: mock footer buttons «دریافت گراف» / «مشاهه گراف» are **chrome only** — the existing `toolbar.component` view-graph dropdown + `getGraph` button (`ViewGraphFacadeService` / `ViewGraphOverlayComponent`) is reused unchanged (D9). No new graph UI, no changes to the graph components.
-- **Backend/API wiring (persistence)**: no HTTP client for `ontology-object-models` read/update/validate or `bdmp/sources/v1-mappings` — `mappingDefinition` local only. **In scope for this story's subtask 04 (`TECSDM-161357`):** `ConnectionListPort` → `GET connection-objects` + `POST bdmp/sources` (lists only). `BdmpWarehousesController` removed upstream (PR 53627). Contract `position` field is not written.
+- **Backend/API wiring (persistence)**: no HTTP client for `data-model` / `mapping-definition` read/update or `sources/v1-mappings` — `mappingDefinition` local only. **In scope for this story's subtask 04 (`TECSDM-161357`):** `ConnectionListPort` → `GET connection-objects` + `POST sources` (lists only). `BdmpWarehousesController` removed upstream (PR 53627); sources route renamed from `bdmp/sources` in PR 53736. Contract `position` field is not written.
 - **New feature flags** — none (D4); `web.uiconfig`/`BaseWebUiData` untouched.
 - Changes to `app/components/attribute-mapping/**` and `pattern-drawing-for-mapping/**` (consumed by `iap`/`bdmp`) — logic is **re-implemented**, not imported.
 - The relation-create wizard's step-2 **content** changes (attributes grid) other than the two overview fixes assigned to phase 4 (§1); relation page empty-state.
