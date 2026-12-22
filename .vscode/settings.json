@@ -69,6 +69,7 @@
     "**/out-tsc": true
   },
   "diffEditor.ignoreTrimWhitespace": false,
+  "httpyac.proxyExcludeList": ["localhost", "127.0.0.1", "::1"],
   "prettier.configPath": "",
   "prettier.prettierPath": "./node_modules/prettier",
   "search.useIgnoreFiles": false
