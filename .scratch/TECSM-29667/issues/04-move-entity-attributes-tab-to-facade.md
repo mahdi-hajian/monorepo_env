@@ -1,0 +1,18 @@
+# 04: Move the entity attributes tab onto the facade
+
+Jira: TECSM-29672
+
+**What to build:** With the flag on, the entity-page attributes tab reads and writes through the facade. Changing a semantic base still inherits attributes, marks the entity modified, and keeps attributes inherited from a previous base. Child grids receive inputs and emit outputs.
+
+**Blocked by:** 03 — Join attribute definitions and lock name and type after first save
+
+**Status:** ready-for-agent
+
+- [ ] Flag on: the attributes tab injects the facade and does not inject a store or the current manager
+- [ ] Flag on: attribute edits on that tab mark the model dirty
+- [ ] Flag on: changing an entity's semantic base adds inherited attributes, marks them inherited, and marks the entity modified
+- [ ] Flag on: inherited attributes from a previous semantic base stay when the base changes
+- [ ] Flag on: child grids, cells, and tables receive inputs and emit outputs
+- [ ] Flag on: the tab does not create new UI elements inline
+- [ ] Tab specs stub the facade; child specs pass inputs and assert outputs
+- [ ] Flag off: the attributes tab keeps today's behavior
