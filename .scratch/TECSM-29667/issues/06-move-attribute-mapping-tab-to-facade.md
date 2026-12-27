@@ -12,6 +12,7 @@ Jira: TECSM-29674
 - [ ] Flag on: creating, editing, or deleting a micro-mapping marks the model dirty
 - [ ] Flag on: Map by Name, key checkboxes, and column assignment keep today's behavior
 - [ ] Flag on: the attribute-mapping tab and micro-mapping modal shell inject the facade only
+- [ ] Mapping edits go through facade actions that only call stores or dedicated services; the facade holds no mapping logic
 - [ ] Flag on: cards, grids, and modal content receive inputs and emit outputs
 - [ ] `OntologyMappingTabsNewUiEnabled` still gates tabs 3 and 4 independently of the architecture flag
 - [ ] Tab specs stub the facade; child specs pass inputs and assert outputs

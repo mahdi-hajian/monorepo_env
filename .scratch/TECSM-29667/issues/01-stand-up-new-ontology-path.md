@@ -13,6 +13,8 @@ Jira: TECSM-29669
 - [ ] Six stores exist for semantic entity, entity, semantic relation, relation, mapping, and the attribute catalog; mapping keeps micro-mappings and relation mapping records as two slices
 - [ ] Stores update with the shared deep-patch helper and expose select signals only
 - [ ] One facade is the only client class that injects a store; it exposes select signals and action methods
+- [ ] `OntologyFacade` holds no business logic: it only exposes store signals and calls store updaters and dedicated services
+- [ ] Mapping, id assignment, clearing modified flags, invalid-order detection, payload building, and save-outcome branching live outside the facade
 - [ ] Client models and wire models stay separate, with an explicit mapper even when fields look identical
 - [ ] Middle-layer load fetches data-model and mapping-definition together, maps each, and fills the stores
 - [ ] Middle-layer save builds the payload, sends data-model first, and sends mapping-definition only if data-model succeeded

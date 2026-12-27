@@ -12,6 +12,7 @@ Jira: TECSM-29675
 - [ ] Flag on: the attribute page loads and edits the shared attribute catalog through the facade
 - [ ] Flag on: edits on those pages mark the model dirty and use the same save and leave warnings
 - [ ] Flag on: child tables on those pages receive inputs and emit outputs
+- [ ] Those pages use facade actions that only call stores or dedicated services; the facade holds no business logic
 - [ ] Flag on: moving from those pages back to the entity page keeps unsaved work
 - [ ] Page specs stub the facade; child specs pass inputs and assert outputs
 - [ ] Flag off: both pages keep today's behavior

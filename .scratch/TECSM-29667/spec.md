@@ -17,7 +17,7 @@ The designer still needs the same pages, the same save and leave warnings, and t
 
 Behind `OntologyNewArchitectureEnabled`, ontology management is split into a client layer and a middle layer.
 
-The client layer keeps six stores, one per concept: semantic entity, entity, semantic relation, relation, mapping (micro-mappings and relation mapping records as two slices), and the shared attribute catalog. One facade is the only client class that talks to those stores. Tabs and modal shells read facade signals and call facade actions. Everything below them receives data through inputs and emits outputs. Shared components stay reusable and know nothing about a specific tab.
+The client layer keeps six stores, one per concept: semantic entity, entity, semantic relation, relation, mapping (micro-mappings and relation mapping records as two slices), and the shared attribute catalog. One facade is the only client class that talks to those stores. The facade holds no business logic: it only exposes store signals and calls store updaters and dedicated services. Tabs and modal shells read facade signals and call facade actions. Everything below them receives data through inputs and emits outputs. Shared components stay reusable and know nothing about a specific tab.
 
 The middle layer is the only code that talks to the backend for ontology data. It maps client models to wire models and back, decides the save payload, loads data-model and mapping-definition together, and saves data-model before mapping-definition.
 
@@ -76,29 +76,30 @@ When the flag is off or the key is missing, the current manager and pages stay i
 49. As a developer, I want stores provided once for the ontology-management parent route, so that entity, relation, and attribute pages share one in-memory model.
 50. As a developer, I want one facade to own all store access, so that no tab, modal, grid, or helper injects a store.
 51. As a developer, I want the facade to expose select signals for reads and action methods for writes, so that UI code has one client API.
-52. As a developer, I want load and save to go through the facade into the middle layer, so that UI code never builds a wire payload.
-53. As a developer, I want dirty tracking and the icon picker exposed through the facade with unchanged behavior, so that page shells do not reach past the facade.
-54. As a developer, I want only tabs and modal shells to inject the facade, so that child pieces can be reused and tested with inputs.
-55. As a developer, I want page chrome that today owns load, save, and leave warnings to inject the facade as a shell, so that toolbar and side list do not become a second store API.
-56. As a developer, I want modal content, wizard steps, grids, tables, cards, and chips to receive data as inputs and emit outputs, so that they do not know about stores or the facade.
-57. As a developer, I want shared components to stay free of facade and store injection and free of tab-specific knowledge, so that a new tab can reuse them.
-58. As a developer, I want tabs and modals to compose existing or new shared components instead of building new UI inline, so that the module stays extensible.
-59. As a developer, I want client models and wire models to stay separate, with an explicit mapper even when the fields look identical, so that a backend rename cannot leak into the UI.
-60. As a developer, I want the middle layer to keep attribute references and attribute definitions unjoined, so that joining stays a client select signal.
-61. As a developer, I want the middle layer to be the only builder of the save payload, so that tabs cannot send ad-hoc backend bodies.
-62. As a developer, I want existing retrieve and replace queries for data-model and mapping-definition to remain the HTTP boundary, so that integration tests can stub those calls.
-63. As a developer, I want the legacy manager and its services to stay while the flag is off, so that rollback is a config change.
-64. As a developer, I want no new `Dm*` feature flags, so that ontology flags keep the `Ontology*` prefix.
-65. As a developer, I want a colocated unit spec for every store, the facade, and every middle-layer mapper and query, so that the new seams are covered before UI migration finishes.
-66. As a developer, I want tab and modal-shell tests to stub the facade, so that UI tests no longer mock the whole legacy manager.
-67. As a developer, I want child-component tests to pass inputs and assert outputs, so that those tests do not boot stores.
-68. As a developer, I want flag tests to cover true, false, and a missing key, so that config absence cannot enable the new path.
-69. As a QA engineer, I want an integration-test seam at the middle-layer HTTP boundary, so that a mounted tab can run against stubbed data-model and mapping-definition traffic.
-70. As a QA engineer, I want the first integration tests to cover load of ontology plus mappings, a local edit, and save order, so that the new architecture is proven without a live backend.
-71. As a QA engineer, I want integration tests to be able to mount one tab with a real facade and stubbed middle layer, so that tab work can be verified without the other tabs.
-72. As a developer, I want BDMP's private attribute-merge helper left untouched, so that this story does not spill into warehouse grids.
-73. As a developer, I want IAP and BDMP consumers of shared DM mapping widgets left untouched, so that ontology-management internals do not ripple into those modules.
-74. As a maintainer, I want the legacy manager deleted only after the new architecture is on everywhere, so that the flag can still restore today's module.
+52. As a developer, I want the facade to contain no business logic and only call stores and dedicated services, so that mapping, save outcomes, and id assignment stay out of the facade.
+53. As a developer, I want load and save to go through the facade into the middle layer, so that UI code never builds a wire payload.
+54. As a developer, I want dirty tracking and the icon picker exposed through the facade with unchanged behavior, so that page shells do not reach past the facade.
+55. As a developer, I want only tabs and modal shells to inject the facade, so that child pieces can be reused and tested with inputs.
+56. As a developer, I want page chrome that today owns load, save, and leave warnings to inject the facade as a shell, so that toolbar and side list do not become a second store API.
+57. As a developer, I want modal content, wizard steps, grids, tables, cards, and chips to receive data as inputs and emit outputs, so that they do not know about stores or the facade.
+58. As a developer, I want shared components to stay free of facade and store injection and free of tab-specific knowledge, so that a new tab can reuse them.
+59. As a developer, I want tabs and modals to compose existing or new shared components instead of building new UI inline, so that the module stays extensible.
+60. As a developer, I want client models and wire models to stay separate, with an explicit mapper even when the fields look identical, so that a backend rename cannot leak into the UI.
+61. As a developer, I want the middle layer to keep attribute references and attribute definitions unjoined, so that joining stays a client select signal.
+62. As a developer, I want the middle layer to be the only builder of the save payload, so that tabs cannot send ad-hoc backend bodies.
+63. As a developer, I want existing retrieve and replace queries for data-model and mapping-definition to remain the HTTP boundary, so that integration tests can stub those calls.
+64. As a developer, I want the legacy manager and its services to stay while the flag is off, so that rollback is a config change.
+65. As a developer, I want no new `Dm*` feature flags, so that ontology flags keep the `Ontology*` prefix.
+66. As a developer, I want a colocated unit spec for every store, the facade, and every middle-layer mapper and query, so that the new seams are covered before UI migration finishes.
+67. As a developer, I want tab and modal-shell tests to stub the facade, so that UI tests no longer mock the whole legacy manager.
+68. As a developer, I want child-component tests to pass inputs and assert outputs, so that those tests do not boot stores.
+69. As a developer, I want flag tests to cover true, false, and a missing key, so that config absence cannot enable the new path.
+70. As a QA engineer, I want an integration-test seam at the middle-layer HTTP boundary, so that a mounted tab can run against stubbed data-model and mapping-definition traffic.
+71. As a QA engineer, I want the first integration tests to cover load of ontology plus mappings, a local edit, and save order, so that the new architecture is proven without a live backend.
+72. As a QA engineer, I want integration tests to be able to mount one tab with a real facade and stubbed middle layer, so that tab work can be verified without the other tabs.
+73. As a developer, I want BDMP's private attribute-merge helper left untouched, so that this story does not spill into warehouse grids.
+74. As a developer, I want IAP and BDMP consumers of shared DM mapping widgets left untouched, so that ontology-management internals do not ripple into those modules.
+75. As a maintainer, I want the legacy manager deleted only after the new architecture is on everywhere, so that the flag can still restore today's module.
 
 ## Implementation Decisions
 
@@ -111,6 +112,7 @@ When the flag is off or the key is missing, the current manager and pages stay i
 - Stores are provided on the ontology-management parent route, not per page and not on the DM module. They survive changes among the entity, relation, and attribute pages. They are filled by the initial load and changed only through updaters. Save does not re-fetch or rebuild them.
 - Every store write uses the shared deep-patch helper. Every store output used by the client is a select signal.
 - One facade owns all store access. It is provided with the stores. It exposes select signals and action methods. Load, save, dirty tracking, and the icon picker go through it.
+- `OntologyFacade` holds no business logic. It only forwards: expose store select signals, call store updaters, and call dedicated services. Mapping, joining, filtering, id assignment, clearing modified flags, invalid-order detection, payload building, and save-outcome branching live in stores or dedicated services. A facade method is a short call list.
 - Tabs and modal shells may inject the facade and read its signals. Page chrome that today owns load, save, and leave warnings is treated as a shell and may inject the facade. Modal content, wizard steps, and any child of a tab or modal may not inject the facade or a store; they use inputs and outputs. Shared components follow the same child rule.
 - Tabs and modals do not create new UI elements inline. Missing pieces are added as reusable shared components.
 - Entities and relations store attribute references only. A select signal joins each reference with the catalog definition. Components read that joined result and do not call a lookup helper. The middle layer maps references and definitions separately and does not pre-join them.
@@ -128,7 +130,7 @@ When the flag is off or the key is missing, the current manager and pages stay i
 ## Testing Decisions
 
 - A good test asserts external behavior at a seam: facade signals and actions, middle-layer load/save results, or child inputs and outputs. Tests do not assert private store internals, mapper helper names, or legacy manager fields.
-- Primary client seam: the facade. Load, edit, inheritance, attribute join, dirty tracking, and save outcomes are tested through facade signals and actions. Tab and modal-shell specs stub the facade.
+- Primary client seam: the facade. Load, edit, inheritance, attribute join, dirty tracking, and save outcomes are observed through facade signals and actions. The rules themselves are tested on the stores and dedicated services. Facade specs assert forwarding calls, not business logic inside the facade. Tab and modal-shell specs stub the facade.
 - Backend seam: the middle layer. Mapper round-trips, load of data-model plus mapping-definition, save order, and the four save outcomes are tested with HTTP queries stubbed. Existing retrieve, modification, mapping retrieve, and mapping replacement query specs are the prior art.
 - Child seam is not a third architecture seam: grids, cards, wizard steps, and shared components are tested with inputs and outputs only.
 - Stores get colocated unit specs because the architecture requires them, covering deep-patch updates and select-signal reads. Those specs support the facade seam; they are not the feature contract.
@@ -154,5 +156,6 @@ When the flag is off or the key is missing, the current manager and pages stay i
 - Ticket TECSM-29667 asks to turn the OM module into extensible pieces, make parallel work possible, and make integration tests possible. The architecture docs are the agreed design for that ticket.
 - Glossary terms to keep: semantic entity, entity, semantic relation, relation, relation instance, micro-mapping, connection, data source, attribute-mapping tab, relation-mapping tab, Data References, Map by Name, relation-attribute mapping, relation mapping record, first party, second party. Do not use "relation type" or wire names such as link / instance entity in product language.
 - Confirmed test seams: facade as the primary client seam; middle layer as the backend and integration-test seam.
+- `OntologyFacade` is a pass-through. Do not put mapping, id assignment, dirty-flag clearing, order checks, payload building, or save-outcome branching in the facade.
 - Page chrome injecting the facade is an explicit implementation decision so toolbar and side list do not violate the "only facade talks to stores" rule while still owning load, save, and leave warnings.
 - Legacy save applies ids only after both data-model and mapping-definition succeed. The new mapping-definition-only failure rule is intentional and must be covered by tests.

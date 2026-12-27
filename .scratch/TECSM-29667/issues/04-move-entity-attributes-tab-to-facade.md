@@ -11,6 +11,7 @@ Jira: TECSM-29672
 - [ ] Flag on: the attributes tab injects the facade and does not inject a store or the current manager
 - [ ] Flag on: attribute edits on that tab mark the model dirty
 - [ ] Flag on: changing an entity's semantic base adds inherited attributes, marks them inherited, and marks the entity modified
+- [ ] Inheritance runs in a store updater or dedicated service; `OntologyFacade` only calls that updater
 - [ ] Flag on: inherited attributes from a previous semantic base stay when the base changes
 - [ ] Flag on: child grids, cells, and tables receive inputs and emit outputs
 - [ ] Flag on: the tab does not create new UI elements inline

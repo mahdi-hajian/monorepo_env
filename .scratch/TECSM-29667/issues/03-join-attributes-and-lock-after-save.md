@@ -11,6 +11,7 @@ Jira: TECSM-29671
 - [ ] Flag on: an entity or relation row stores attribute references plus per-owner settings, not a copied catalog definition
 - [ ] Flag on: grids and tabs show the joined attribute name and type from the catalog, never a bare GUID where a name belongs
 - [ ] Flag on: components read the joined result and do not call a lookup helper
+- [ ] The attribute join is not implemented inside `OntologyFacade`; the facade only exposes the joined signal
 - [ ] Flag on: name and type can be edited only while the attribute has no backend id
 - [ ] Flag on: after first save, name and type are locked
 - [ ] Flag on: changing an unsaved attribute's type cleans incompatible micro-mapping columns even when the attributes-tab UI flag is off

@@ -9,6 +9,7 @@ Jira: TECSM-29678
 **Status:** ready-for-agent
 
 - [ ] Flag on: tabs, modal shells, and page chrome inject the facade only
+- [ ] Flag on: `OntologyFacade` still holds no business logic and only calls stores and dedicated services
 - [ ] Flag on: modal content, wizard steps, grids, tables, cards, chips, and shared components do not inject the facade, a store, or the current manager
 - [ ] Flag on: the compatibility wrapper is gone
 - [ ] Flag off: the current manager still owns ontology management

@@ -12,6 +12,7 @@ Jira: TECSM-29673
 - [ ] Flag on: the relations tab and the modal shell that opens the create wizard inject the facade only
 - [ ] Flag on: creating or editing a relation marks the model dirty
 - [ ] Flag on: changing a relation's semantic base adds inherited attributes the same way entity inheritance does
+- [ ] Inheritance runs in a store updater or dedicated service; `OntologyFacade` only calls that updater
 - [ ] Flag on: inherited attributes from a previous semantic base stay when the base changes
 - [ ] Flag on: wizard steps receive inputs and emit outputs; they do not inject the facade or a store
 - [ ] Tab and modal-shell specs stub the facade; wizard-step specs pass inputs and assert outputs

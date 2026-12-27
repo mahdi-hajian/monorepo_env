@@ -15,6 +15,7 @@ Jira: TECSM-29670
 - [ ] Flag on: adding a semantic entity, entity, semantic relation, or relation still appears in the side list immediately
 - [ ] Flag on: import, export, graph view, and side-list search keep today's visible behavior
 - [ ] Flag on: page shells inject the facade; they do not inject stores
+- [ ] Flag on: facade load and save only call services and store updaters; shells do not rely on business logic inside the facade
 - [ ] Unmigrated children still render through the temporary compatibility wrapper
 - [ ] Flag off or missing key: shells still use the current manager and today's per-page state
 - [ ] Shell specs stub the facade when the flag is on
