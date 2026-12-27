@@ -15,6 +15,12 @@ Jira: TECSM-29669
 - [ ] One facade is the only client class that injects a store; it exposes select signals and action methods
 - [ ] `OntologyFacade` holds no business logic: it only exposes store signals and calls store updaters and dedicated services
 - [ ] Mapping, id assignment, clearing modified flags, invalid-order detection, payload building, and save-outcome branching live outside the facade
+- [ ] Provider lists are split by category, one file per category, under `ontology-client-providers` and `ontology-api-providers`
+- [ ] `OntologyFacade` is provided directly on `AppComponent`; it has no separate provider category
+- [ ] Stateful services, and any service that injects a stateful service, are provided on `AppComponent`
+- [ ] Stateless services whose collaborators are root-resolvable use `providedIn: 'root'`
+- [ ] DM HTTP providers (`ApiInformationService`, `HttpClientHandlerService`, `API_CONFIGS`, `VERSION_STRATEGY`), ontology queries, loader, saver, and the connection/source API services are provided on `AppComponent`
+- [ ] Empty provider categories exist for later tickets: dirty tracking, attribute, mapping, compatibility, attribute API, and mapping API
 - [ ] Client models and wire models stay separate, with an explicit mapper even when fields look identical
 - [ ] Middle-layer load fetches data-model and mapping-definition together, maps each, and fills the stores
 - [ ] Middle-layer save builds the payload, sends data-model first, and sends mapping-definition only if data-model succeeded
