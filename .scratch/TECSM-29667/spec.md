@@ -85,6 +85,7 @@ When the flag is off or the key is missing, the current manager and pages stay i
 58. As a developer, I want shared components to stay free of facade and store injection and free of tab-specific knowledge, so that a new tab can reuse them.
 59. As a developer, I want tabs and modals to compose existing or new shared components instead of building new UI inline, so that the module stays extensible.
 60. As a developer, I want client models and wire models to stay separate, with an explicit mapper even when the fields look identical, so that a backend rename cannot leak into the UI.
+60a. As a developer, I want every frontend model name and every client field name to show what is inside, so that a reader does not have to open the type to learn its contents.
 61. As a developer, I want the middle layer to keep attribute references and attribute definitions unjoined, so that joining stays a client select signal.
 62. As a developer, I want the middle layer to be the only builder of the save payload, so that tabs cannot send ad-hoc backend bodies.
 63. As a developer, I want existing retrieve and replace queries for data-model and mapping-definition to remain the HTTP boundary, so that integration tests can stub those calls.
@@ -108,6 +109,7 @@ When the flag is off or the key is missing, the current manager and pages stay i
 - Existing UI flags stay independent: `OntologyMappingTabsNewUiEnabled` still gates tabs 3 and 4; attributes and related redesign flags still gate those UIs. ADR 0002 is unchanged.
 - While the flag is off, the legacy manager remains the owner of state, dirty tracking, save, leave warnings, and backend calls. No dual-write.
 - While the flag is on, the client layer and the middle layer each own their models. The client never imports wire models. The middle layer never imports client models. Every conversion is an explicit mapper, including identical field sets.
+- Every frontend model name, and every client field name, must make the contents obvious from the name alone. Client models do not reuse vague backend field names. The data-model save response ids live on the client as `ontologyElementIdByGuid`. Wire field names stay as the backend contract after camelCase; wire type names still describe the payload and keep the `Wire` suffix.
 - Six component stores hold semantic entities, entities, semantic relations, relations, mappings, and the attribute catalog. Mapping state keeps micro-mappings and relation mapping records as two slices. Architecture load text that says "five stores" is read as filling every ontology store, including mappings.
 - Stores are provided on the ontology-management parent route, not per page and not on the DM module. They survive changes among the entity, relation, and attribute pages. They are filled by the initial load and changed only through updaters. Save does not re-fetch or rebuild them.
 - Every store write uses the shared deep-patch helper. Every store output used by the client is a select signal.

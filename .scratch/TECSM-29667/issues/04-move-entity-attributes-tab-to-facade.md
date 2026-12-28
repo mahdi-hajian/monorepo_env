@@ -16,4 +16,5 @@ Jira: TECSM-29672
 - [ ] Flag on: child grids, cells, and tables receive inputs and emit outputs
 - [ ] Flag on: the tab does not create new UI elements inline
 - [ ] Tab specs stub the facade; child specs pass inputs and assert outputs
+- [ ] Any new frontend model or client field added here has a name that makes its contents obvious
 - [ ] Flag off: the attributes tab keeps today's behavior

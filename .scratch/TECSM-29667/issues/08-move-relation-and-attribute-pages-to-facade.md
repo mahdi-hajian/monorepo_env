@@ -15,4 +15,5 @@ Jira: TECSM-29675
 - [ ] Those pages use facade actions that only call stores or dedicated services; the facade holds no business logic
 - [ ] Flag on: moving from those pages back to the entity page keeps unsaved work
 - [ ] Page specs stub the facade; child specs pass inputs and assert outputs
+- [ ] Any new frontend model or client field added here has a name that makes its contents obvious
 - [ ] Flag off: both pages keep today's behavior

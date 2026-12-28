@@ -19,3 +19,4 @@ Jira: TECSM-29670
 - [ ] Unmigrated children still render through the temporary compatibility wrapper
 - [ ] Flag off or missing key: shells still use the current manager and today's per-page state
 - [ ] Shell specs stub the facade when the flag is on
+- [ ] Any new frontend model or client field added here has a name that makes its contents obvious

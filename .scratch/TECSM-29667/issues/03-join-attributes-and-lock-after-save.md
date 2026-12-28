@@ -16,4 +16,5 @@ Jira: TECSM-29671
 - [ ] Flag on: after first save, name and type are locked
 - [ ] Flag on: changing an unsaved attribute's type cleans incompatible micro-mapping columns even when the attributes-tab UI flag is off
 - [ ] Middle layer still maps attribute references and definitions separately and does not pre-join them
+- [ ] Any new frontend model or client field added here has a name that makes its contents obvious
 - [ ] Flag off: current attribute lookup and type-change behavior stay as today

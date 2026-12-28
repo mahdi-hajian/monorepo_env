@@ -16,4 +16,5 @@ Jira: TECSM-29673
 - [ ] Flag on: inherited attributes from a previous semantic base stay when the base changes
 - [ ] Flag on: wizard steps receive inputs and emit outputs; they do not inject the facade or a store
 - [ ] Tab and modal-shell specs stub the facade; wizard-step specs pass inputs and assert outputs
+- [ ] Any new frontend model or client field added here has a name that makes its contents obvious
 - [ ] Flag off: tab 2 and the create wizard keep today's behavior

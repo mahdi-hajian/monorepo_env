@@ -14,6 +14,7 @@ Jira: TECSM-29677
 - [ ] Flag on: first party and second party keep today's locked-side behavior on the entity page
 - [ ] Flag on: `bindingGuid` remains the relation instance guid
 - [ ] Flag on: the tab and wizard modal shell inject the facade only; wizard steps use inputs and outputs
+- [ ] Any new frontend model or client field added here has a name that makes its contents obvious
 - [ ] Relation-mapping writes go through facade actions that only call stores or dedicated services; the facade holds no mapping logic
 - [ ] Tab specs stub the facade; wizard-step specs pass inputs and assert outputs
 - [ ] Flag off: tab 4 and the mapping wizard keep today's behavior
