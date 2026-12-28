@@ -1,8 +1,8 @@
-# 02: Switch ontology shells to the facade and keep unsaved work across pages
+# 02: Switch ontology shells to the facade, keep unsaved work, join attributes, and lock name and type after first save
 
 Jira: TECSM-29670
 
-**What to build:** With `OntologyNewArchitectureEnabled` on, the entity, relation, and attribute page shells load ontology data through the facade, keep unsaved edits when moving among those pages, and keep toolbar save, leave warnings, icon picker, side-list create and search, import, export, and graph view. Unmigrated children keep working through a temporary compatibility wrapper. With the flag off, the current manager still owns those pages.
+**What to build:** With `OntologyNewArchitectureEnabled` on, the entity, relation, and attribute page shells load ontology data through the facade, keep unsaved edits when moving among those pages, and keep toolbar save, leave warnings, icon picker, side-list create and search, import, export, and graph view. Unmigrated children keep working through a temporary compatibility wrapper. Entities and relations keep only attribute references. Tabs and grids show the joined catalog name and type. Attribute name and type stay editable only before first save. Changing an unsaved attribute's type always cleans incompatible micro-mapping column assignments, whether or not the attributes-tab UI flag is on. With the flag off, the current manager still owns those pages, including today's attribute lookup and type-change behavior.
 
 **Blocked by:** 01 — Stand up the new ontology path beside the current module
 
@@ -19,4 +19,17 @@ Jira: TECSM-29670
 - [ ] Unmigrated children still render through the temporary compatibility wrapper
 - [ ] Flag off or missing key: shells still use the current manager and today's per-page state
 - [ ] Shell specs stub the facade when the flag is on
+- [ ] Flag on: an entity or relation row stores attribute references plus per-owner settings, not a copied catalog definition
+- [ ] Flag on: grids and tabs show the joined attribute name and type from the catalog, never a bare GUID where a name belongs
+- [ ] Flag on: components read the joined result and do not call a lookup helper
+- [ ] The attribute join is not implemented inside `OntologyFacade`; the facade only exposes the joined signal
+- [ ] Flag on: name and type can be edited only while the attribute has no backend id
+- [ ] Flag on: after first save, name and type are locked
+- [ ] Flag on: changing an unsaved attribute's type cleans incompatible micro-mapping columns even when the attributes-tab UI flag is off
+- [ ] Middle layer still maps attribute references and definitions separately and does not pre-join them
+- [ ] Flag off: current attribute lookup and type-change behavior stay as today
 - [ ] Any new frontend model or client field added here has a name that makes its contents obvious
+
+## Comments
+
+- Merged former local issue 03 (`TECSM-29671`) into this ticket so shells, unsaved work, attribute join, and name/type lock ship together.

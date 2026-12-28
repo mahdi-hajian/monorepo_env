@@ -4,7 +4,7 @@ Jira: TECSM-29674
 
 **What to build:** With the flag on, the attribute-mapping tab keeps Data References, micro-mapping create/edit/delete, Map by Name, key checkboxes, and column assignment. Those edits mark the model dirty and go through the facade. Mapping tabs 3 and 4 still appear only when `OntologyMappingTabsNewUiEnabled` is on.
 
-**Blocked by:** 03 — Join attribute definitions and lock name and type after first save; 04 — Move the entity attributes tab onto the facade
+**Blocked by:** 02 — Switch ontology shells to the facade, keep unsaved work, join attributes, and lock name and type after first save; 04 — Move the entity attributes tab onto the facade
 
 **Status:** ready-for-agent
 

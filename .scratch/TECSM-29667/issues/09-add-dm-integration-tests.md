@@ -4,7 +4,7 @@ Jira: TECSM-29676
 
 **What to build:** Add the first DM integration-test harness so a mounted entity attributes tab can run with a real facade and stubbed data-model and mapping-definition HTTP. The suite covers load, a local edit, and save order.
 
-**Blocked by:** 02 — Switch ontology shells to the facade and keep unsaved work across pages; 04 — Move the entity attributes tab onto the facade
+**Blocked by:** 02 — Switch ontology shells to the facade, keep unsaved work, join attributes, and lock name and type after first save; 04 — Move the entity attributes tab onto the facade
 
 **Status:** ready-for-agent
 

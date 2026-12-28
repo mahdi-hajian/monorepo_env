@@ -4,7 +4,7 @@ Jira: TECSM-29675
 
 **What to build:** With the flag on, the relation page and the attribute catalog page use the same facade, dirty tracking, and save path as the entity page. Their child tables no longer inject the current manager.
 
-**Blocked by:** 03 — Join attribute definitions and lock name and type after first save; 05 — Move the entity relations tab and relation-create wizard onto the facade
+**Blocked by:** 02 — Switch ontology shells to the facade, keep unsaved work, join attributes, and lock name and type after first save; 05 — Move the entity relations tab and relation-create wizard onto the facade
 
 **Status:** ready-for-agent
 

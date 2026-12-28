@@ -4,7 +4,7 @@ Jira: TECSM-29672
 
 **What to build:** With the flag on, the entity-page attributes tab reads and writes through the facade. Changing a semantic base still inherits attributes, marks the entity modified, and keeps attributes inherited from a previous base. Child grids receive inputs and emit outputs.
 
-**Blocked by:** 03 — Join attribute definitions and lock name and type after first save
+**Blocked by:** 02 — Switch ontology shells to the facade, keep unsaved work, join attributes, and lock name and type after first save
 
 **Status:** ready-for-agent
 

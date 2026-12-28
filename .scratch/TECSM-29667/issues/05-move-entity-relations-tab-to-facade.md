@@ -4,7 +4,7 @@ Jira: TECSM-29673
 
 **What to build:** With the flag on, tab 2 still lists relation instances. Creating or editing a relation, including semantic-relation inheritance, goes through the facade. Wizard steps stay input/output only.
 
-**Blocked by:** 03 — Join attribute definitions and lock name and type after first save
+**Blocked by:** 02 — Switch ontology shells to the facade, keep unsaved work, join attributes, and lock name and type after first save
 
 **Status:** ready-for-agent
 
